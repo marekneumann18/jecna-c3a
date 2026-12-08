@@ -608,6 +608,14 @@
       return `${y}-${m}-${d}`;
     }
 
+    function isScheduleDayVisible(dateStr, now = new Date()) {
+      const todayStr = getLocalDateStr(now);
+      if (dateStr < todayStr) return false;
+      // Po 15:00 už dnešní den na webu nezobrazujeme, ukazujeme jen následující dny
+      if (dateStr === todayStr && now.getHours() >= 15) return false;
+      return true;
+    }
+
     function updateCurrentDateDisplay() {
       const now = new Date();
       const daysCz = ["neděle", "pondělí", "úterý", "středa", "čtvrtek", "pátek", "sobota"];
@@ -1113,11 +1121,10 @@
       const announcements = rawApi.announcements || {};
       const ttDays = (tt && tt.timetable) ? tt.timetable : {};
 
-      const todayStr = getLocalDateStr();
       const days = [];
       for (const [dateKey, dayData] of Object.entries(schedule)) {
-        // Kdyz skonci ten den, uz ho na web nedavame
-        if (dateKey < todayStr) continue;
+        // Kdyz skonci ten den (nebo je po 15:00), uz ho na web nedavame
+        if (!isScheduleDayVisible(dateKey)) continue;
 
         const inWork = dayData.info ? dayData.info.inWork : false;
         const c3aChanges = (dayData.changes && dayData.changes[targetClass]) ? dayData.changes[targetClass] : Array(10).fill(null);
@@ -1238,6 +1245,10 @@
             timetableData = await ttResp.json();
           }
           appData = parseClientSide(rawData, timetableData, "C3a");
+        }
+
+        if (appData && Array.isArray(appData.days)) {
+          appData.days = appData.days.filter(d => isScheduleDayVisible(d.date));
         }
 
         if (appData && appData.days && appData.days.length > 0) {
