@@ -87,6 +87,36 @@ class SuplRequestHandler(http.server.BaseHTTPRequestHandler):
             self.send_json(200, tt)
             return
 
+        elif path == "/api/menu":
+            try:
+                from canteen_service import CACHE_FILE, STATIC_CACHE_FILE, fetch_icanteen_menu, save_menu_to_file
+                query_params = urllib.parse.parse_qs(parsed_url.query)
+                target_date = query_params.get("date", [None])[0]
+                force_refresh = query_params.get("refresh", ["0"])[0] == "1"
+
+                data = []
+                if not force_refresh and os.path.exists(CACHE_FILE):
+                    try:
+                        with open(CACHE_FILE, "r", encoding="utf-8") as f:
+                            data = json.load(f)
+                    except Exception:
+                        data = []
+
+                if not data:
+                    data = fetch_icanteen_menu(fetch_images=True)
+                    if data:
+                        save_menu_to_file(data, CACHE_FILE)
+                        save_menu_to_file(data, STATIC_CACHE_FILE)
+
+                payload = data
+                if target_date:
+                    match = next((d for d in data if d["date"] == target_date), None)
+                    payload = match if match else {"date": target_date, "meals": []}
+                self.send_json(200, payload)
+            except Exception as e:
+                self.send_json(500, {"error": f"Chyba při načítání iCanteen jídelníčku: {str(e)}"})
+            return
+
         # Serve static files
         if path == "/" or path == "":
             file_path = os.path.join(STATIC_DIR, "index.html")

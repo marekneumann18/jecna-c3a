@@ -3,7 +3,7 @@ import os
 import re
 import urllib.request
 import urllib.error
-from datetime import datetime
+from datetime import datetime, timezone
 import hashlib
 
 API_URL = "https://jecnarozvrh.jzitnik.dev/versioned/v3"
@@ -154,16 +154,16 @@ def parse_schedule_for_class(raw_data, target_class="C3a"):
                 fg = cell.get("foregroundColor", "")
 
                 # Detect type of change
-                change_type = "info"
+                change_type = "substitute"
                 lower_text = text.lower()
                 if "odpadá" in lower_text:
                     change_type = "cancelled"
-                elif "exkurze" in lower_text or "akce" in lower_text:
+                elif "exkurze" in lower_text or "akce" in lower_text or "úklid" in lower_text:
                     change_type = "event"
                 elif "spoj" in lower_text:
                     change_type = "merged"
-                else:
-                    change_type = "substitute"
+                elif "změna uč" in lower_text or "posun" in lower_text or "přesun" in lower_text:
+                    change_type = "room_change"
 
                 changes_list.append({
                     "period_index": p_num,
@@ -243,6 +243,97 @@ def parse_schedule_for_class(raw_data, target_class="C3a"):
     }
 
 
+def _extract_regular_subjects(reg_lesson):
+    if not reg_lesson:
+        return ""
+    if isinstance(reg_lesson, list):
+        subjects = []
+        for item in reg_lesson:
+            subj = item.get("subject")
+            if subj and subj not in subjects:
+                subjects.append(subj)
+        return "/".join(subjects)
+    if isinstance(reg_lesson, dict):
+        return reg_lesson.get("subject", "")
+    return ""
+
+
+def format_change_text_for_discord(ch):
+    text = ch.get("clean_text", "").strip()
+    if not text:
+        return ""
+
+    # If cell only contains teacher info like "(Su)", prepend regular subject for context
+    if text.startswith("("):
+        reg_subj = _extract_regular_subjects(ch.get("regular_lesson"))
+        if reg_subj:
+            text = f"{reg_subj} {text}"
+
+    # Replace Teacher(OriginalTeacher)+ or Teacher(OriginalTeacher) -> **Teacher** za OriginalTeacher
+    text = re.sub(
+        r"\b([A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]{1,2})\(([A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽa-záčďéěíňóřšťúůýž,]+)\)\+?",
+        r"• **\1** za \2",
+        text
+    )
+
+    # Highlight standalone substitute teacher marker like "Hr+" -> "• **Hr**"
+    text = re.sub(
+        r"\b([A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]{1,2})\+",
+        r"• **\1**",
+        text
+    )
+
+    # Clean up action tags
+    text = re.sub(r"\bodpadá\b", "— **ODPADÁ**", text, flags=re.IGNORECASE)
+    text = re.sub(r"\bspoj\.?", "*(spojeno)*", text, flags=re.IGNORECASE)
+    text = re.sub(r"\bzměna uč\.?", "*(změna učebny)*", text, flags=re.IGNORECASE)
+    text = re.sub(r"\bposun\b", "*(posun)*", text, flags=re.IGNORECASE)
+
+    # Separate 1/2 ... 2/2 ... halves cleanly if both appear in one cell
+    if "1/2" in text and "2/2" in text:
+        text = re.sub(r"\s+(2/2\b)", r" | \1", text)
+
+    # Collapse whitespace and clean duplicate bullets
+    text = " ".join(text.split())
+    text = text.replace("• •", "•")
+    return text
+
+
+def group_consecutive_changes(changes):
+    """Groups consecutive periods that have identical change text and type."""
+    if not changes:
+        return []
+
+    sorted_changes = sorted(changes, key=lambda c: c["period_index"])
+    groups = []
+
+    for ch in sorted_changes:
+        p_times = ch.get("period_time", "").replace("–", "-").split("-")
+        start_t = p_times[0].strip() if p_times else ""
+        end_t = p_times[-1].strip() if len(p_times) > 1 else start_t
+
+        if (
+            groups
+            and ch["period_index"] == groups[-1]["end_period"] + 1
+            and ch["clean_text"] == groups[-1]["clean_text"]
+            and ch["type"] == groups[-1]["type"]
+        ):
+            groups[-1]["end_period"] = ch["period_index"]
+            groups[-1]["end_time"] = end_t
+        else:
+            groups.append({
+                "start_period": ch["period_index"],
+                "end_period": ch["period_index"],
+                "start_time": start_t,
+                "end_time": end_t,
+                "clean_text": ch["clean_text"],
+                "type": ch["type"],
+                "sample": ch,
+            })
+
+    return groups
+
+
 def create_discord_payload(day_info, target_class="C3a", is_test=False):
     date_str = day_info["formatted_date"]
     in_work = day_info["in_work"]
@@ -252,104 +343,68 @@ def create_discord_payload(day_info, target_class="C3a", is_test=False):
 
     if not has_changes:
         color = 0x2ECC71  # Green
-        status_text = "Žádné suplování 🎉"
     elif in_work:
         color = 0xF39C12  # Orange
-        status_text = "⚠️ Rozvrh v přípravě (předběžný)"
     else:
         color = 0x3498DB  # Blue
-        status_text = "Definitivní rozvrh suplování"
 
     test_prefix = "🧪 [TEST] " if is_test else ""
-    title = f"{test_prefix}Suplování {target_class} – {date_str}"
+    work_prefix = "⚠️ " if (in_work and has_changes) else ""
+    title = f"{test_prefix}{work_prefix}Suplování {target_class} • {date_str}"
 
-    description_parts = []
-    if in_work:
-        description_parts.append("*(Tento rozvrh je vedením školy označen jako „příprava“, může se ještě změnit.)*")
+    lines = []
+    for grp in group_consecutive_changes(changes):
+        if grp["start_period"] == grp["end_period"]:
+            p_label = f"**{grp['start_period']}. hod**"
+        else:
+            p_label = f"**{grp['start_period']}.–{grp['end_period']}. hod**"
+
+        time_span = f"`{grp['start_time']}–{grp['end_time']}`" if grp["start_time"] else ""
+        formatted_text = format_change_text_for_discord(grp["sample"])
+
+        ch_type = grp["type"]
+        if ch_type == "cancelled":
+            icon = "🔴"
+        elif ch_type == "event":
+            icon = "🚩"
+        elif ch_type in ("merged", "room_change"):
+            icon = "🔵"
+        else:
+            icon = "🟡"
+
+        lines.append(f"{icon} {p_label} {time_span} • {formatted_text}")
 
     fields = []
-
-    # Format class specific events/excursions
     if class_actions:
-        actions_formatted = "\n".join([f"🚩 **{act}**" for act in class_actions])
+        actions_formatted = "\n".join(f"🚩 {act}" for act in class_actions)
         fields.append({
-            "name": "📌 Mimořádné akce a exkurze třídy",
+            "name": "📌 Akce třídy",
             "value": actions_formatted,
             "inline": False
         })
 
-    # Format period changes comparing with regular timetable
-    if changes:
-        changes_lines = []
-        for ch in changes:
-            p_num = ch["period_index"]
-            p_time = ch["period_time"]
-            new_text = ch["clean_text"]
-            orig_text = ch.get("regular_formatted")
+    if lines:
+        description = "\n".join(lines)
+    elif class_actions:
+        description = None
+    else:
+        description = "✅ Žádné suplování — učí se podle běžného rozvrhu."
 
-            orig_str = f" *(původně: {orig_text})*" if orig_text else ""
-
-            if ch["type"] == "cancelled":
-                icon = "🔴"
-                changes_lines.append(f"{icon} **{p_num}. hod** ({p_time}):{orig_str} ➡️ **ODPADÁ**")
-            elif ch["type"] == "event":
-                icon = "🚩"
-                changes_lines.append(f"{icon} **{p_num}. hod** ({p_time}): `{new_text}`")
-            else:
-                icon = "🟡"
-                changes_lines.append(f"{icon} **{p_num}. hod** ({p_time}):{orig_str} ➡️ **{new_text}**")
-
-        fields.append({
-            "name": f"⚡ Změny v hodinách ({len(changes)})",
-            "value": "\n".join(changes_lines),
-            "inline": False
-        })
-    elif not class_actions:
-        fields.append({
-            "name": " Rozvrh bez změn",
-            "value": "Třída se učí podle běžného stálého rozvrhu hodin.",
-            "inline": False
-        })
-
-    # Absences summary if any
-    absences = day_info.get("absence", [])
-    if absences:
-        abs_names = []
-        for ab in absences[:5]:
-            t_name = ab.get("teacher") or ab.get("teacherCode") or "Učitel"
-            t_type = ab.get("type", "")
-            if t_type == "wholeDay":
-                abs_names.append(f"{t_name} (celý den)")
-            elif t_type == "exkurze":
-                abs_names.append(f"{t_name} (exkurze)")
-            else:
-                abs_names.append(f"{t_name}")
-        abs_val = ", ".join(abs_names)
-        if len(absences) > 5:
-            abs_val += f" a dalších {len(absences) - 5}"
-        fields.append({
-            "name": "📋 Chybějící vyučující (výběr)",
-            "value": abs_val,
-            "inline": False
-        })
+    footer_text = "⚠️ Předběžný rozvrh (v přípravě) • SPŠE Ječná" if in_work else "SPŠE Ječná"
 
     embed = {
         "title": title,
-        "description": "\n\n".join(description_parts) if description_parts else None,
         "color": color,
-        "fields": fields,
-        "footer": {
-            "text": f"SPŠE Ječná • {status_text} • Kontrolováno {datetime.now().strftime('%H:%M')}"
-        },
-        "timestamp": datetime.utcnow().isoformat() + "Z"
+        "footer": {"text": footer_text},
+        "timestamp": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     }
-
-    if not embed["description"]:
-        del embed["description"]
+    if description:
+        embed["description"] = description
+    if fields:
+        embed["fields"] = fields
 
     return {
         "username": f"Ječná Supl – {target_class}",
-        "avatar_url": "https://raw.githubusercontent.com/mark/jecna-icons/main/jecna.png",
         "embeds": [embed]
     }
 

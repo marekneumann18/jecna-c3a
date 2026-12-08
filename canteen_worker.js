@@ -13,7 +13,7 @@ function cleanFoodQuery(rawName) {
   const parts = name.split(/[,/;+]/).map(p => p.trim()).filter(Boolean);
   if (!parts.length) return 'jídlo oběd';
 
-  const soupKeywords = ['polévka', 'vývar', 'krém', 'čočková', 'bramboračka', 'gulášová', 'hrachová', 'zeleninová', 'hovězí', 'slepičí', 'rybí', 'kaldoun', 'uzená', 'celerová', 'krupicí'];
+  const soupKeywords = ['polévka', 'vývar', 'krém', 'čočková', 'bramboračka', 'bramborová', 'gulášová', 'hrachová', 'zeleninová', 'hovězí', 'slepičí', 'rybí', 'kaldoun', 'uzená', 'celerová', 'krupicí', 'kulajda', 'fazolová', 'česneková', 'brokolicová', 'vločková', 'pohanková', 'jáhlová', 'kmínová', 'minestrone'];
   let target = parts[0];
   if (parts.length > 1) {
     const isSoup = soupKeywords.some(kw => parts[0].toLowerCase().includes(kw));
@@ -27,10 +27,10 @@ function cleanFoodQuery(rawName) {
   return `${target} jídlo`;
 }
 
-async function searchDishImage(mealName) {
-  const query = cleanFoodQuery(mealName);
+async function searchDishImage(mealName, mainDishHint = '') {
+  const query = cleanFoodQuery(mainDishHint.trim() || mealName);
   try {
-    const bingUrl = `https://www.bing.com/images/search?q=${encodeURIComponent(query)}&form=HDRSC2&first=1`;
+    const bingUrl = `https://www.bing.com/images/async?q=${encodeURIComponent(query)}&first=1&count=8&adlt=moderate`;
     const resp = await fetch(bingUrl, {
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
@@ -39,12 +39,15 @@ async function searchDishImage(mealName) {
     });
     const html = await resp.text();
     const matches = [...html.matchAll(/murl&quot;:&quot;(https?:\/\/[^&]+)&quot;/g)].map(m => m[1]);
-    for (const m of matches) {
+    const watermarked = ['alamy.com', 'shutterstock.com', 'istockphoto.com', 'depositphotos.com', '123rf.com', 'dreamstime.com'];
+    const cleanMatches = matches.filter(m => !watermarked.some(w => m.toLowerCase().includes(w)));
+    const candidates = cleanMatches.length > 0 ? cleanMatches : matches;
+    for (const m of candidates) {
       if (/\.(jpg|jpeg|png|webp)/i.test(m) || m.includes('photo') || m.includes('upload')) {
         return m;
       }
     }
-    if (matches.length > 0) return matches[0];
+    if (candidates.length > 0) return candidates[0];
   } catch (e) {
     console.error('Image search failed:', e);
   }
@@ -107,16 +110,21 @@ export default {
 
             const rawCol = colM[1];
             const allergens = [];
-            const algRegex = /title="([^"]+)">(\d+)<\/span>/g;
+            const algRegex = /title="([^"]+)"[^>]*>\s*(?:<span[^>]*class="alg-no"[^>]*>)?(\d+)/g;
             let algM;
             while ((algM = algRegex.exec(rawCol)) !== null) {
-              allergens.push({ code: algM[2], description: algM[1] });
+              allergens.push({ code: algM[2], description: algM[1].replace(/\s+/g, ' ').trim() });
             }
 
-            const cleanedHtml = rawCol.replace(/<sub>.*?<\/sub>/gs, '').replace(/<.*?>/g, ' ').replace(/\s+/g, ' ').trim();
+            const withoutSub = rawCol.replace(/<sub>.*?<\/sub>/gs, '');
+            const soupParts = withoutSub.split(/<span[^>]*class="soup-sep"[^>]*>.*?<\/span>/s);
+            const mainDishHint = soupParts.length > 1
+              ? soupParts.slice(1).join(' ').replace(/<.*?>/g, ' ').replace(/\s+/g, ' ').replace(/\s+([,.;:!?])/g, '$1').trim()
+              : '';
+            const cleanedHtml = withoutSub.replace(/<.*?>/g, ' ').replace(/\s+/g, ' ').replace(/\s+([,.;:!?])/g, '$1').trim();
             if (!cleanedHtml) continue;
 
-            const imageUrl = await searchDishImage(cleanedHtml);
+            const imageUrl = await searchDishImage(cleanedHtml, mainDishHint);
 
             meals.push({
               id: `obid-${mealNum}`,

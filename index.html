@@ -1138,8 +1138,9 @@
             const lower = text.toLowerCase();
             let cType = "substitute";
             if (lower.includes("odpadá")) cType = "cancelled";
-            else if (lower.includes("exkurze") || lower.includes("akce")) cType = "event";
+            else if (lower.includes("exkurze") || lower.includes("akce") || lower.includes("úklid")) cType = "event";
             else if (lower.includes("spoj")) cType = "merged";
+            else if (lower.includes("změna uč") || lower.includes("posun") || lower.includes("přesun")) cType = "room_change";
 
             changesList.push({
               period_index: idx + 1,
@@ -1737,6 +1738,98 @@
       closeDiscordModal();
     }
 
+    function formatChangeForDiscord(ch) {
+      let text = (ch.clean_text || "").trim();
+      if (!text) return "";
+      text = text.replace(
+        /\b([A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]{1,2})\(([A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽa-záčďéěíňóřšťúůýž,]+)\)\+?/g,
+        "• **$1** za $2"
+      );
+      text = text.replace(
+        /\b([A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]{1,2})\+/g,
+        "• **$1**"
+      );
+      text = text
+        .replace(/\bodpadá\b/gi, "— **ODPADÁ**")
+        .replace(/\bspoj\.?/gi, "*(spojeno)*")
+        .replace(/\bzměna uč\.?/gi, "*(změna učebny)*")
+        .replace(/\bposun\b/gi, "*(posun)*");
+      if (text.includes("1/2") && text.includes("2/2")) {
+        text = text.replace(/\s+(2\/2\b)/g, " | $1");
+      }
+      return text.replace(/\s+/g, " ").replace(/• •/g, "•").trim();
+    }
+
+    function buildDiscordTestPayload(day) {
+      const dateStr = day ? day.formatted_date : "Dnes";
+      const inWork = Boolean(day && day.in_work);
+      const hasChanges = Boolean(day && day.has_changes);
+      const changes = (day && day.changes) ? [...day.changes].sort((a, b) => a.period_index - b.period_index) : [];
+      const classActions = (day && day.class_actions) ? day.class_actions : [];
+
+      const groups = [];
+      for (const ch of changes) {
+        const parts = (ch.period_time || "").replace(/–/g, "-").split("-");
+        const startT = (parts[0] || "").trim();
+        const endT = (parts.length > 1 ? parts[parts.length - 1] : startT).trim();
+        const prev = groups[groups.length - 1];
+        if (prev && ch.period_index === prev.endPeriod + 1 && ch.clean_text === prev.cleanText && ch.type === prev.type) {
+          prev.endPeriod = ch.period_index;
+          prev.endTime = endT;
+        } else {
+          groups.push({
+            startPeriod: ch.period_index,
+            endPeriod: ch.period_index,
+            startTime: startT,
+            endTime: endT,
+            cleanText: ch.clean_text,
+            type: ch.type,
+            sample: ch
+          });
+        }
+      }
+
+      const lines = groups.map(grp => {
+        const pLabel = grp.startPeriod === grp.endPeriod
+          ? `**${grp.startPeriod}. hod**`
+          : `**${grp.startPeriod}.–${grp.endPeriod}. hod**`;
+        const timeSpan = grp.startTime ? `\`${grp.startTime}–${grp.endTime}\`` : "";
+        let icon = "🟡";
+        if (grp.type === "cancelled") icon = "🔴";
+        else if (grp.type === "event") icon = "🚩";
+        else if (grp.type === "merged" || grp.type === "room_change") icon = "🔵";
+        return `${icon} ${pLabel} ${timeSpan} • ${formatChangeForDiscord(grp.sample)}`;
+      });
+
+      const color = !hasChanges ? 0x2ECC71 : (inWork ? 0xF39C12 : 0x3498DB);
+      const workPrefix = (inWork && hasChanges) ? "⚠️ " : "";
+      const embed = {
+        title: `🧪 [TEST] ${workPrefix}Suplování C3a • ${dateStr}`,
+        color,
+        footer: { text: inWork ? "⚠️ Předběžný rozvrh (v přípravě) • SPŠE Ječná" : "SPŠE Ječná" },
+        timestamp: new Date().toISOString()
+      };
+
+      if (lines.length > 0) {
+        embed.description = lines.join("\n");
+      } else if (classActions.length === 0) {
+        embed.description = "✅ Žádné suplování — učí se podle běžného rozvrhu.";
+      }
+
+      if (classActions.length > 0) {
+        embed.fields = [{
+          name: "📌 Akce třídy",
+          value: classActions.map(a => `🚩 ${a}`).join("\n"),
+          inline: false
+        }];
+      }
+
+      return {
+        username: "Ječná Supl – C3a",
+        embeds: [embed]
+      };
+    }
+
     async function triggerTestDiscord() {
       const webhookUrl = document.getElementById("inputWebhookUrl").value.trim();
       const alertBox = document.getElementById("modalAlertBox");
@@ -1754,25 +1847,7 @@
 
       try {
         const day = (appData && appData.days) ? (appData.days.find(d => d.date === selectedDate) || appData.days[0]) : null;
-        const dateStr = day ? day.formatted_date : "Dnes";
-
-        const payload = {
-          username: "Ječná Supl – C3a",
-          embeds: [{
-            title: `🧪 [TEST] Suplování C3a – ${dateStr}`,
-            color: 3447003,
-            description: "Testovací zpráva přímo z mobilní webové aplikace Suplování Ječná.",
-            fields: [
-              {
-                name: "📌 Stav",
-                value: day && day.class_actions.length > 0 ? day.class_actions.join("\n") : "Rozvrh bez evidovaných změn.",
-                inline: false
-              }
-            ],
-            footer: { text: "SPŠE Ječná C3a • Webová aplikace" },
-            timestamp: new Date().toISOString()
-          }]
-        };
+        const payload = buildDiscordTestPayload(day);
 
         const dResp = await fetch(webhookUrl, {
           method: "POST",

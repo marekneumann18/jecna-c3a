@@ -1,513 +1,1017 @@
 [
   {
-    "date": "2026-11-16",
-    "formattedDate": "pondělí 16.11.2026",
+    "date": "2026-12-08",
+    "formattedDate": "úterý 08.12.2026",
     "meals": [
       {
         "id": "obid-1",
-        "name": "S krupicí a vejcem, Rybí file na citrusech, salát z barevné čočky",
-        "imageUrl": "https://www.receptia.cz/wp-content/uploads/2021/10/ryba-s-rajcatovym-salatem-1-1024x931.jpg",
+        "name": "Hovězí vývar s těstovinami, Vepřová pečeně na houbách, rýže",
+        "imageUrl": "https://static.toprecepty.cz/fotky/recepty/0127/veprove-platky-na-houbach-ala-rostena-s-ryzi-197133-1920-1080-nwo.jpg",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
         "allergens": [
           {
             "code": "1",
-            "description": "Obiloviny obsahující lepek"
+            "description": "Obiloviny - Obiloviny obsahující lepek"
           },
           {
             "code": "3",
-            "description": "Vejce a výrobky z nich"
+            "description": "Vejce - Vejce a výrobky z nich"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          },
+          {
+            "code": "9",
+            "description": "Celer - Celer a výrobky z něj"
+          }
+        ]
+      },
+      {
+        "id": "obid-2",
+        "name": "Hovězí vývar s těstovinami, Špenátové lasagne",
+        "imageUrl": "https://azanoviny.eu/wp-content/uploads/2022/10/spelas.jpg",
+        "price": "40.00 Kč",
+        "category": "Oběd 2",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "3",
+            "description": "Vejce - Vejce a výrobky z nich"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          },
+          {
+            "code": "9",
+            "description": "Celer - Celer a výrobky z něj"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-12-09",
+    "formattedDate": "středa 09.12.2026",
+    "meals": [
+      {
+        "id": "obid-1",
+        "name": "Hrachová toskánská, Francouzské brambory, okurkový salát",
+        "imageUrl": "https://www.skolnirestaurantcb.cz/wp-content/uploads/2021/05/francouzske-brambory-a-okurkovy-salat-scaled.jpeg",
+        "price": "40.00 Kč",
+        "category": "Oběd 1",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "3",
+            "description": "Vejce - Vejce a výrobky z nich"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          }
+        ]
+      },
+      {
+        "id": "obid-2",
+        "name": "Hrachová toskánská, Bavorské vdolečky s povidly a tvarohem",
+        "imageUrl": "https://g.denik.cz/122/fd/vdolky08_w-jpg_denik-630.jpg",
+        "price": "40.00 Kč",
+        "category": "Oběd 2",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "3",
+            "description": "Vejce - Vejce a výrobky z nich"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-12-10",
+    "formattedDate": "čtvrtek 10.12.2026",
+    "meals": [
+      {
+        "id": "obid-1",
+        "name": "Slepičí vývar s droby, Thajské zelené kari s kokosovým krémem, tofu, klíčky, bambusem, rýže jasmínová",
+        "imageUrl": "https://varecha.pravda.sk/usercontent/images/velky-recept74774_1506074069.jpg",
+        "price": "40.00 Kč",
+        "category": "Oběd 1",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "4",
+            "description": "Ryby - Ryby a výrobky z nich"
+          },
+          {
+            "code": "6",
+            "description": "Sójové boby (sója) - Sójové boby (sója) a výrobky z nich"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          },
+          {
+            "code": "9",
+            "description": "Celer - Celer a výrobky z něj"
+          }
+        ]
+      },
+      {
+        "id": "obid-2",
+        "name": "Slepičí vývar s droby, Smažený hermelín, brambory vařené, tatarská omáčka",
+        "imageUrl": "https://bestrecepty.cz/wp-content/uploads/2021/07/217867023_6183519378349768_538821637579438868_n.jpg",
+        "price": "40.00 Kč",
+        "category": "Oběd 2",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "3",
+            "description": "Vejce - Vejce a výrobky z nich"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          },
+          {
+            "code": "9",
+            "description": "Celer - Celer a výrobky z něj"
+          },
+          {
+            "code": "10",
+            "description": "Hořčice - Hořčice a výrobky z ní"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
+    "formattedDate": "pátek 11.12.2026",
+    "meals": [
+      {
+        "id": "obid-1",
+        "name": "Bramborová, Dalmátské čufty, rajská omáčka, houskové knedlíky",
+        "imageUrl": "https://cdn.recepty.eu/img/food/pictures/zahranicni/cufty-s-rajskou-omackou.jpg",
+        "price": "40.00 Kč",
+        "category": "Oběd 1",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "3",
+            "description": "Vejce - Vejce a výrobky z nich"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          },
+          {
+            "code": "9",
+            "description": "Celer - Celer a výrobky z něj"
+          }
+        ]
+      },
+      {
+        "id": "obid-2",
+        "name": "Bramborová, Zelné flíčky se slaninou, červená řepa",
+        "imageUrl": "https://d50-a.sdn.cz/d_50/c_img_F_C/Q1YNA6.jpeg?fl=cro,0,0,430,323|res,1200,,1|jpg,80,,1",
+        "price": "40.00 Kč",
+        "category": "Oběd 2",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "3",
+            "description": "Vejce - Vejce a výrobky z nich"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          },
+          {
+            "code": "9",
+            "description": "Celer - Celer a výrobky z něj"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-12-14",
+    "formattedDate": "pondělí 14.12.2026",
+    "meals": [
+      {
+        "id": "obid-1",
+        "name": "Jáhlová se zeleninou, Špekové knedlíky, kysané zelí",
+        "imageUrl": "https://www.nejrecept.cz/upload/41123139_11f1d1c3356886_full.jpg",
+        "price": "40.00 Kč",
+        "category": "Oběd 1",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "3",
+            "description": "Vejce - Vejce a výrobky z nich"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          },
+          {
+            "code": "9",
+            "description": "Celer - Celer a výrobky z něj"
+          }
+        ]
+      },
+      {
+        "id": "obid-2",
+        "name": "Jáhlová se zeleninou, Steak z tuňáka, bramborová kaše",
+        "imageUrl": "https://static.toprecepty.cz/fotky/images/5/4197-1920-1080.jpg",
+        "price": "40.00 Kč",
+        "category": "Oběd 2",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
           },
           {
             "code": "4",
-            "description": "Ryby  a výrobky  z nich"
+            "description": "Ryby - Ryby a výrobky z nich"
           },
           {
             "code": "7",
-            "description": "Mléko  a  výrobky  z  něj"
+            "description": "Mléko - Mléko a výrobky z něj"
           },
           {
             "code": "9",
-            "description": "Celer a výrobky z  něj"
+            "description": "Celer - Celer a výrobky z něj"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-12-15",
+    "formattedDate": "úterý 15.12.2026",
+    "meals": [
+      {
+        "id": "obid-1",
+        "name": "Fazolová, Vepřové kostky v hoisin omáčce s bambusem, rýže jasmínová",
+        "imageUrl": "https://www.toprecepty.cz/fotky/recepty/0052/veprove-kostky-v-omacce-128340-1920-1080.jpg",
+        "price": "40.00 Kč",
+        "category": "Oběd 1",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "9",
+            "description": "Celer - Celer a výrobky z něj"
           }
         ]
       },
       {
         "id": "obid-2",
-        "name": "S krupicí a vejcem, Asijské zeleninové nudle se smaženou cibulkou a arašídy",
-        "imageUrl": "https://varimedobroty.cz/wp-content/uploads/2026/06/smazene-asijske-nudle-se-zeleninou-720x405.jpg",
+        "name": "Fazolová, Tarhoňa se sojovým masem, zeleninou a bazalkovým pestem",
+        "imageUrl": "https://www.toprecepty.cz/fotky/recepty/0828/3c0a9c22fd6886d60626fa5e07aa4645-facebook.jpg",
         "price": "40.00 Kč",
         "category": "Oběd 2",
         "location": "Ječná",
         "allergens": [
           {
             "code": "1",
-            "description": "Obiloviny obsahující lepek"
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "6",
+            "description": "Sójové boby (sója) - Sójové boby (sója) a výrobky z nich"
+          },
+          {
+            "code": "9",
+            "description": "Celer - Celer a výrobky z něj"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "formattedDate": "středa 16.12.2026",
+    "meals": [
+      {
+        "id": "obid-1",
+        "name": "Boršč se zakysanou smetanou, Kuřecí roláda plněná listovým špenátem, brambory vařené",
+        "imageUrl": "https://assets.tmecosys.com/image/upload/t_web_rdp_recipe_584x480/img/recipe/ras/Assets/221C77D5-B666-4015-99DC-7D5B9E9C185C/Derivates/F12FC893-5DD8-4364-ADE5-B302744CD998.jpg",
+        "price": "40.00 Kč",
+        "category": "Oběd 1",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          },
+          {
+            "code": "9",
+            "description": "Celer - Celer a výrobky z něj"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "formattedDate": "čtvrtek 17.12.2026",
+    "meals": [
+      {
+        "id": "obid-1",
+        "name": "Bramborový krém s rozmarýnem, Krůtí prsa pečená, rýže, míchaná dušená zelenina na másle",
+        "imageUrl": "https://kuchynelidlu.cz/productFiles/6153/1132x637-20170504032234-pecena-kruti-prsa-s-ryzovym-salatem-paulus.jpg",
+        "price": "40.00 Kč",
+        "category": "Oběd 1",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "formattedDate": "pátek 18.12.2026",
+    "meals": [
+      {
+        "id": "obid-1",
+        "name": "Hovězí s opraženým strouháním, Vepřová kýta na paprice, houskové knedlíky",
+        "imageUrl": "https://www.receptyonline.cz/wp-content/uploads/2010/02/kyta-na-paprice-indrichova2018.jpg",
+        "price": "40.00 Kč",
+        "category": "Oběd 1",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
           },
           {
             "code": "3",
-            "description": "Vejce a výrobky z nich"
+            "description": "Vejce - Vejce a výrobky z nich"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          },
+          {
+            "code": "9",
+            "description": "Celer - Celer a výrobky z něj"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "formattedDate": "pondělí 21.12.2026",
+    "meals": [
+      {
+        "id": "obid-1",
+        "name": "Z kostí s kapáním, Treska na rajčatech, šťouchané brambory s cibulkou",
+        "imageUrl": "https://i.pinimg.com/originals/28/9d/f3/289df33dd0272dd94458dcc2dd680646.png",
+        "price": "40.00 Kč",
+        "category": "Oběd 1",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "3",
+            "description": "Vejce - Vejce a výrobky z nich"
           },
           {
             "code": "4",
-            "description": "Ryby  a výrobky  z nich"
-          },
-          {
-            "code": "5",
-            "description": "Podzemnice olejná (arašídy) a výrobky z nich"
-          },
-          {
-            "code": "6",
-            "description": "Sójové boby (sója) a výrobky z nich"
+            "description": "Ryby - Ryby a výrobky z nich"
           },
           {
             "code": "7",
-            "description": "Mléko  a  výrobky  z  něj"
+            "description": "Mléko - Mléko a výrobky z něj"
           },
           {
             "code": "9",
-            "description": "Celer a výrobky z  něj"
+            "description": "Celer - Celer a výrobky z něj"
           }
         ]
       }
     ]
   },
   {
-    "date": "2026-11-18",
-    "formattedDate": "středa 18.11.2026",
+    "date": "2026-12-22",
+    "formattedDate": "úterý 22.12.2026",
     "meals": [
       {
         "id": "obid-1",
-        "name": "Celerová, Kuře na paprice s těstovinou",
-        "imageUrl": "https://1gr.cz/fotky/idnes/23/123/r7/BAP_40130_103658456.jpg",
+        "name": "Pórková s vejcem, Vepřový karbanátek smažený, brambory vařené, okurka kyselá",
+        "imageUrl": "https://menu.aramark.cz/sites/default/files/ara_aramark_menu/foods/2026-03-26/20260326_0932121.jpg",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
         "allergens": [
           {
             "code": "1",
-            "description": "Obiloviny obsahující lepek"
+            "description": "Obiloviny - Obiloviny obsahující lepek"
           },
           {
             "code": "3",
-            "description": "Vejce a výrobky z nich"
+            "description": "Vejce - Vejce a výrobky z nich"
           },
           {
             "code": "7",
-            "description": "Mléko  a  výrobky  z  něj"
+            "description": "Mléko - Mléko a výrobky z něj"
           },
           {
             "code": "9",
-            "description": "Celer a výrobky z  něj"
-          }
-        ]
-      },
-      {
-        "id": "obid-2",
-        "name": "Celerová, Žemlovka s jablky, tvarohem a sněhem",
-        "imageUrl": "https://ms1.ostium.cz/instance/web-recepty/jnetgMR5/h2048w2048p.jpg",
-        "price": "40.00 Kč",
-        "category": "Oběd 2",
-        "location": "Ječná",
-        "allergens": [
-          {
-            "code": "1",
-            "description": "Obiloviny obsahující lepek"
-          },
-          {
-            "code": "3",
-            "description": "Vejce a výrobky z nich"
-          },
-          {
-            "code": "7",
-            "description": "Mléko  a  výrobky  z  něj"
-          },
-          {
-            "code": "9",
-            "description": "Celer a výrobky z  něj"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "date": "2026-11-19",
-    "formattedDate": "čtvrtek 19.11.2026",
-    "meals": [
-      {
-        "id": "obid-1",
-        "name": "Slepičí vývar se zeleninou , Moravský vrabec, bramborové knedlíky, špenát",
-        "imageUrl": "https://static.toprecepty.cz/fotky/recepty/0092/moravsky-vrabec-se-smetanovym-spenatem-a-knedlikem-179027-1920-1080.jpg",
-        "price": "40.00 Kč",
-        "category": "Oběd 1",
-        "location": "Ječná",
-        "allergens": [
-          {
-            "code": "1",
-            "description": "Obiloviny obsahující lepek"
-          },
-          {
-            "code": "3",
-            "description": "Vejce a výrobky z nich"
-          },
-          {
-            "code": "7",
-            "description": "Mléko  a  výrobky  z  něj"
-          },
-          {
-            "code": "9",
-            "description": "Celer a výrobky z  něj"
-          }
-        ]
-      },
-      {
-        "id": "obid-2",
-        "name": "Slepičí vývar se zeleninou , Zapečené brambory s brokolicí",
-        "imageUrl": "https://www.toprecepty.cz/fotky/recepty/0785/f2e39cd038e7beaed8874130fe7f64ee-facebook.jpg",
-        "price": "40.00 Kč",
-        "category": "Oběd 2",
-        "location": "Ječná",
-        "allergens": [
-          {
-            "code": "3",
-            "description": "Vejce a výrobky z nich"
-          },
-          {
-            "code": "7",
-            "description": "Mléko  a  výrobky  z  něj"
-          },
-          {
-            "code": "9",
-            "description": "Celer a výrobky z  něj"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "date": "2026-11-20",
-    "formattedDate": "pátek 20.11.2026",
-    "meals": [
-      {
-        "id": "obid-1",
-        "name": "Gulášová, Spätzle se zelím a slaninou, sypané cibulkou",
-        "imageUrl": "https://jidelny.cz/wp-content/uploads/2012/12/0_2012-13-10_Spatzle-se-zelim-a-slaninou-sypane-cibulkou.jpg",
-        "price": "40.00 Kč",
-        "category": "Oběd 1",
-        "location": "Ječná",
-        "allergens": [
-          {
-            "code": "1",
-            "description": "Obiloviny obsahující lepek"
-          },
-          {
-            "code": "3",
-            "description": "Vejce a výrobky z nich"
-          }
-        ]
-      },
-      {
-        "id": "obid-2",
-        "name": "Gulášová, Masové kuličky v kari omáčce, rýže",
-        "imageUrl": "https://varimesmozkem.cz/wp-content/uploads/2026/04/Masove-kulicky-v-kari-omacce.jpg",
-        "price": "40.00 Kč",
-        "category": "Oběd 2",
-        "location": "Ječná",
-        "allergens": [
-          {
-            "code": "1",
-            "description": "Obiloviny obsahující lepek"
-          },
-          {
-            "code": "3",
-            "description": "Vejce a výrobky z nich"
-          },
-          {
-            "code": "7",
-            "description": "Mléko  a  výrobky  z  něj"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "date": "2026-11-23",
-    "formattedDate": "pondělí 23.11.2026",
-    "meals": [
-      {
-        "id": "obid-1",
-        "name": "Česneková s vejcem a bramborem , Gnocchi v sýrové omáčce",
-        "imageUrl": "https://i.pinimg.com/originals/9f/9d/35/9f9d355fbf8540f713eaf03e6404cdbe.png",
-        "price": "40.00 Kč",
-        "category": "Oběd 1",
-        "location": "Ječná",
-        "allergens": [
-          {
-            "code": "1",
-            "description": "Obiloviny obsahující lepek"
-          },
-          {
-            "code": "3",
-            "description": "Vejce a výrobky z nich"
-          },
-          {
-            "code": "6",
-            "description": "Sójové boby (sója) a výrobky z nich"
-          },
-          {
-            "code": "7",
-            "description": "Mléko  a  výrobky  z  něj"
+            "description": "Celer - Celer a výrobky z něj"
           },
           {
             "code": "10",
-            "description": "Hořčice a  výrobky z ní"
-          }
-        ]
-      },
-      {
-        "id": "obid-2",
-        "name": "Česneková s vejcem a bramborem , Kuřecí kung-pao, rýže",
-        "imageUrl": "https://i.ytimg.com/vi/yRE_EGnbrD0/maxresdefault.jpg",
-        "price": "40.00 Kč",
-        "category": "Oběd 2",
-        "location": "Ječná",
-        "allergens": [
-          {
-            "code": "3",
-            "description": "Vejce a výrobky z nich"
-          },
-          {
-            "code": "5",
-            "description": "Podzemnice olejná (arašídy) a výrobky z nich"
-          },
-          {
-            "code": "6",
-            "description": "Sójové boby (sója) a výrobky z nich"
-          },
-          {
-            "code": "7",
-            "description": "Mléko  a  výrobky  z  něj"
+            "description": "Hořčice - Hořčice a výrobky z ní"
           }
         ]
       }
     ]
   },
   {
-    "date": "2026-11-24",
-    "formattedDate": "úterý 24.11.2026",
+    "date": "2027-01-04",
+    "formattedDate": "pondělí 04.01.2027",
     "meals": [
       {
         "id": "obid-1",
-        "name": "Dýňová se smetanou a semínky, Penne s bylinkovým pestem a cherry rajčátky",
-        "imageUrl": "https://1gr.cz/fotky/idnes/23/112/r7/BAP_37973_103447289.jpg",
+        "name": "Česneková s vejcem a bramborem, Čočka na kyselo, vejce vařené, okurka kyselá",
+        "imageUrl": "https://2.bp.blogspot.com/-Cc6mOdY0t88/UuzndMkmqsI/AAAAAAAABVw/NdBKd7Ykn30/s1600/čočka+s+vejcem.jpg",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
         "allergens": [
           {
             "code": "1",
-            "description": "Obiloviny obsahující lepek"
+            "description": "Obiloviny - Obiloviny obsahující lepek"
           },
           {
             "code": "3",
-            "description": "Vejce a výrobky z nich"
+            "description": "Vejce - Vejce a výrobky z nich"
           },
           {
             "code": "7",
-            "description": "Mléko  a  výrobky  z  něj"
-          }
-        ]
-      },
-      {
-        "id": "obid-2",
-        "name": "Dýňová se smetanou a semínky, Hovězí stroganoff, brambory pečené",
-        "imageUrl": "https://static.toprecepty.cz/fotky/recepty/0463/hovezi-stroganov-se-zampiony-223765-1920-1080-nw.jpg",
-        "price": "40.00 Kč",
-        "category": "Oběd 2",
-        "location": "Ječná",
-        "allergens": [
-          {
-            "code": "1",
-            "description": "Obiloviny obsahující lepek"
-          },
-          {
-            "code": "7",
-            "description": "Mléko  a  výrobky  z  něj"
+            "description": "Mléko - Mléko a výrobky z něj"
           },
           {
             "code": "10",
-            "description": "Hořčice a  výrobky z ní"
+            "description": "Hořčice - Hořčice a výrobky z ní"
           }
         ]
       }
     ]
   },
   {
-    "date": "2026-11-25",
-    "formattedDate": "středa 25.11.2026",
+    "date": "2027-01-05",
+    "formattedDate": "úterý 05.01.2027",
     "meals": [
       {
         "id": "obid-1",
-        "name": "Zeleninová s kroupami, Kynuté knedlíky s ovocným přelivem, sypané tvarohem",
-        "imageUrl": "https://tropico.cz/wp-content/uploads/2021/10/Jogurtove-knedliky-s-ovocnym-prelivem.jpeg",
+        "name": "Minestrone - italská zeleninová, Bulgureto s míchanou zeleninou",
+        "imageUrl": "https://www.receptynakazdyden.cz/wp-content/uploads/2026/01/Kremove-bulgureto-s-kurecim-masem.png",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
         "allergens": [
           {
             "code": "1",
-            "description": "Obiloviny obsahující lepek"
-          },
-          {
-            "code": "3",
-            "description": "Vejce a výrobky z nich"
+            "description": "Obiloviny - Obiloviny obsahující lepek"
           },
           {
             "code": "7",
-            "description": "Mléko  a  výrobky  z  něj"
+            "description": "Mléko - Mléko a výrobky z něj"
           },
           {
             "code": "9",
-            "description": "Celer a výrobky z  něj"
+            "description": "Celer - Celer a výrobky z něj"
           }
         ]
       },
       {
         "id": "obid-2",
-        "name": "Zeleninová s kroupami, Květákové placičky, brambory vařené , tatarská omáčka",
-        "imageUrl": "https://hotovedobroty.cz/wp-content/uploads/2024/04/P017-kvetakove-placicky-prebal.jpg",
+        "name": "Minestrone - italská zeleninová, Záhorácký závitek, bramborové knedlíky",
+        "imageUrl": "https://www.receptyonline.cz/wp-content/uploads/2016/11/151740zahoracky-zavitek-marcela1.jpg",
         "price": "40.00 Kč",
         "category": "Oběd 2",
         "location": "Ječná",
         "allergens": [
           {
             "code": "1",
-            "description": "Obiloviny obsahující lepek"
-          },
-          {
-            "code": "3",
-            "description": "Vejce a výrobky z nich"
+            "description": "Obiloviny - Obiloviny obsahující lepek"
           },
           {
             "code": "7",
-            "description": "Mléko  a  výrobky  z  něj"
+            "description": "Mléko - Mléko a výrobky z něj"
           },
           {
             "code": "9",
-            "description": "Celer a výrobky z  něj"
+            "description": "Celer - Celer a výrobky z něj"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2027-01-06",
+    "formattedDate": "středa 06.01.2027",
+    "meals": [
+      {
+        "id": "obid-1",
+        "name": "S drožďovými nočky, Vepřové ražniči v pekáčku, brambory vařené",
+        "imageUrl": "https://cdn.vilgain.com/image/recipe-cover/cover-desktop-retina/raznici-na-plechu-s-brambory-3.jpeg?v=1691006289",
+        "price": "40.00 Kč",
+        "category": "Oběd 1",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "3",
+            "description": "Vejce - Vejce a výrobky z nich"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          },
+          {
+            "code": "9",
+            "description": "Celer - Celer a výrobky z něj"
           },
           {
             "code": "10",
-            "description": "Hořčice a  výrobky z ní"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "date": "2026-11-26",
-    "formattedDate": "čtvrtek 26.11.2026",
-    "meals": [
-      {
-        "id": "obid-1",
-        "name": "Krém z pečené červené řepy, Zapečené těstoviny s uzeninou, zelný salát",
-        "imageUrl": "https://www.jidlo.cz/vi/cz/zapecene-testoviny-s-uzeninou.jpg",
-        "price": "40.00 Kč",
-        "category": "Oběd 1",
-        "location": "Ječná",
-        "allergens": [
-          {
-            "code": "1",
-            "description": "Obiloviny obsahující lepek"
-          },
-          {
-            "code": "3",
-            "description": "Vejce a výrobky z nich"
-          },
-          {
-            "code": "7",
-            "description": "Mléko  a  výrobky  z  něj"
+            "description": "Hořčice - Hořčice a výrobky z ní"
           }
         ]
       },
       {
         "id": "obid-2",
-        "name": "Krém z pečené červené řepy, Bryndzové halušky s cibulkou",
-        "imageUrl": "https://varecha.pravda.sk/usercontent/images/velky-recept6247_1302038585.jpg",
+        "name": "S drožďovými nočky, Těstovinový salát s tuňákem a zeleninou",
+        "imageUrl": "https://varimedobroty.cz/wp-content/uploads/2022/06/testovinovy-salat-tunak.jpg",
         "price": "40.00 Kč",
         "category": "Oběd 2",
         "location": "Ječná",
         "allergens": [
           {
             "code": "1",
-            "description": "Obiloviny obsahující lepek"
-          },
-          {
-            "code": "7",
-            "description": "Mléko  a  výrobky  z  něj"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "date": "2026-11-27",
-    "formattedDate": "pátek 27.11.2026",
-    "meals": [
-      {
-        "id": "obid-1",
-        "name": "Hovězí s rýží, Boloňské špagety se sýrem",
-        "imageUrl": "https://www.vahojl.cz/images/galerie/hlavnijidla/bolonske_spagety_se_syrem.jpg",
-        "price": "40.00 Kč",
-        "category": "Oběd 1",
-        "location": "Ječná",
-        "allergens": [
-          {
-            "code": "1",
-            "description": "Obiloviny obsahující lepek"
+            "description": "Obiloviny - Obiloviny obsahující lepek"
           },
           {
             "code": "3",
-            "description": "Vejce a výrobky z nich"
+            "description": "Vejce - Vejce a výrobky z nich"
+          },
+          {
+            "code": "4",
+            "description": "Ryby - Ryby a výrobky z nich"
           },
           {
             "code": "7",
-            "description": "Mléko  a  výrobky  z  něj"
+            "description": "Mléko - Mléko a výrobky z něj"
           },
           {
             "code": "9",
-            "description": "Celer a výrobky z  něj"
-          }
-        ]
-      },
-      {
-        "id": "obid-2",
-        "name": "Hovězí s rýží, Smažený vepřový řízek, bramborová kaše , okurka kyselá",
-        "imageUrl": "https://zenysro.cz/wp-content/uploads/2023/11/Veprovy-rizek-s-bramborovou-kasi.jpg",
-        "price": "40.00 Kč",
-        "category": "Oběd 2",
-        "location": "Ječná",
-        "allergens": [
-          {
-            "code": "1",
-            "description": "Obiloviny obsahující lepek"
-          },
-          {
-            "code": "3",
-            "description": "Vejce a výrobky z nich"
-          },
-          {
-            "code": "7",
-            "description": "Mléko  a  výrobky  z  něj"
-          },
-          {
-            "code": "9",
-            "description": "Celer a výrobky z  něj"
+            "description": "Celer - Celer a výrobky z něj"
           },
           {
             "code": "10",
-            "description": "Hořčice a  výrobky z ní"
+            "description": "Hořčice - Hořčice a výrobky z ní"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2027-01-07",
+    "formattedDate": "čtvrtek 07.01.2027",
+    "meals": [
+      {
+        "id": "obid-1",
+        "name": "Brokolicová, Kuřecí stehno pečené, hrášková rýže",
+        "imageUrl": "http://www.dietologie.cz/recepty/prilohy-jidelnicek/hraskova-ryze/hraskova-ryze.jpg",
+        "price": "40.00 Kč",
+        "category": "Oběd 1",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          }
+        ]
+      },
+      {
+        "id": "obid-2",
+        "name": "Brokolicová, Zeleninové placičky, šťouchané brambory s cibulkou",
+        "imageUrl": "https://www.toprecepty.cz/fotky/recepty/0115/stouchane-brambory-s-jarni-cibulkou-190925-1920-1080.jpg",
+        "price": "40.00 Kč",
+        "category": "Oběd 2",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "3",
+            "description": "Vejce - Vejce a výrobky z nich"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          },
+          {
+            "code": "9",
+            "description": "Celer - Celer a výrobky z něj"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2027-01-08",
+    "formattedDate": "pátek 08.01.2027",
+    "meals": [
+      {
+        "id": "obid-1",
+        "name": "Kmínová s vejcem, Uzené maso, hrachová kaše",
+        "imageUrl": "https://www.receptyonline.cz/wp-content/uploads/2015/09/122600hrachova-kase-nada-indruchova.jpg",
+        "price": "40.00 Kč",
+        "category": "Oběd 1",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "3",
+            "description": "Vejce - Vejce a výrobky z nich"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          },
+          {
+            "code": "9",
+            "description": "Celer - Celer a výrobky z něj"
+          }
+        ]
+      },
+      {
+        "id": "obid-2",
+        "name": "Kmínová s vejcem, Vege tortilla, tzatziki",
+        "imageUrl": "https://veganyackattack.com/wp-content/uploads/2012/03/bakedfalafel-pin.jpg.webp",
+        "price": "40.00 Kč",
+        "category": "Oběd 2",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "3",
+            "description": "Vejce - Vejce a výrobky z nich"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          },
+          {
+            "code": "9",
+            "description": "Celer - Celer a výrobky z něj"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2027-01-11",
+    "formattedDate": "pondělí 11.01.2027",
+    "meals": [
+      {
+        "id": "obid-1",
+        "name": "Pohanková se zeleninou, Rybí file po mlynářsku, brambory vařené",
+        "imageUrl": "https://assets.tmecosys.com/image/upload/t_web_rdp_recipe_584x480/img/recipe/ras/Assets/221C77D5-B666-4015-99DC-7D5B9E9C185C/Derivates/F12FC893-5DD8-4364-ADE5-B302744CD998.jpg",
+        "price": "40.00 Kč",
+        "category": "Oběd 1",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "4",
+            "description": "Ryby - Ryby a výrobky z nich"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          },
+          {
+            "code": "9",
+            "description": "Celer - Celer a výrobky z něj"
+          }
+        ]
+      },
+      {
+        "id": "obid-2",
+        "name": "Pohanková se zeleninou, Plovdivské maso, kolínka",
+        "imageUrl": "https://i.pinimg.com/originals/64/93/8d/64938d6626b3969ac4c0845aefc9a539.png",
+        "price": "40.00 Kč",
+        "category": "Oběd 2",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "3",
+            "description": "Vejce - Vejce a výrobky z nich"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          },
+          {
+            "code": "9",
+            "description": "Celer - Celer a výrobky z něj"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2027-01-12",
+    "formattedDate": "úterý 12.01.2027",
+    "meals": [
+      {
+        "id": "obid-1",
+        "name": "Kulajda s vejcem a bramborem, Kuřecí rizoto z těstovinové rýže, sýr, okurka kyselá",
+        "imageUrl": "https://i.ytimg.com/vi/5kYfJgBff1w/maxresdefault.jpg",
+        "price": "40.00 Kč",
+        "category": "Oběd 1",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "3",
+            "description": "Vejce - Vejce a výrobky z nich"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          },
+          {
+            "code": "9",
+            "description": "Celer - Celer a výrobky z něj"
+          },
+          {
+            "code": "10",
+            "description": "Hořčice - Hořčice a výrobky z ní"
+          }
+        ]
+      },
+      {
+        "id": "obid-2",
+        "name": "Kulajda s vejcem a bramborem, Fazolový kotlík, chléb",
+        "imageUrl": "https://1gr.cz/fotky/idnes/19/033/cl5/KIT7a24c2_auer_media2019_01_JZCZ01004_6C_34015.jpg",
+        "price": "40.00 Kč",
+        "category": "Oběd 2",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "3",
+            "description": "Vejce - Vejce a výrobky z nich"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2027-01-13",
+    "formattedDate": "středa 13.01.2027",
+    "meals": [
+      {
+        "id": "obid-1",
+        "name": "Vločková, Segedínský guláš, houskové knedlíky",
+        "imageUrl": "https://www.nejrecept.cz/upload/24648806_3c691dbceb6d76_full.jpg",
+        "price": "40.00 Kč",
+        "category": "Oběd 1",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "3",
+            "description": "Vejce - Vejce a výrobky z nich"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          },
+          {
+            "code": "9",
+            "description": "Celer - Celer a výrobky z něj"
+          }
+        ]
+      },
+      {
+        "id": "obid-2",
+        "name": "Vločková, Gratinovaná zelenina",
+        "imageUrl": "https://www.toprecepty.cz/fotky/recepty/0090/gratinovana-zelenina-177944-1920-1080.jpg",
+        "price": "40.00 Kč",
+        "category": "Oběd 2",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "3",
+            "description": "Vejce - Vejce a výrobky z nich"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          },
+          {
+            "code": "9",
+            "description": "Celer - Celer a výrobky z něj"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2027-01-14",
+    "formattedDate": "čtvrtek 14.01.2027",
+    "meals": [
+      {
+        "id": "obid-1",
+        "name": "Dršťková, Vepřové dušené v mrkvi, brambory vařené",
+        "imageUrl": "https://hpx-cdn.xsd.cz/articles/5d8d9321-b264-5610-92b0-4d1e31682c94/5tFuq-GYfr/w1024.webp",
+        "price": "40.00 Kč",
+        "category": "Oběd 1",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          }
+        ]
+      },
+      {
+        "id": "obid-2",
+        "name": "Dršťková, Salát z barevné čočky, zeleninou a sýrem, pečivo",
+        "imageUrl": "https://foodish.eu/wp-content/uploads/2025/07/salat-francouzska-zelena-cocka.jpeg",
+        "price": "40.00 Kč",
+        "category": "Oběd 2",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "3",
+            "description": "Vejce - Vejce a výrobky z nich"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2027-01-15",
+    "formattedDate": "pátek 15.01.2027",
+    "meals": [
+      {
+        "id": "obid-1",
+        "name": "Slepičí vývar se zeleninou, Pražská hovězí pečeně, rýže",
+        "imageUrl": "https://www.jidlo.cz/vi/cz/smazena-ryze-s-kurecim-masem.jpg",
+        "price": "40.00 Kč",
+        "category": "Oběd 1",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "3",
+            "description": "Vejce - Vejce a výrobky z nich"
+          },
+          {
+            "code": "9",
+            "description": "Celer - Celer a výrobky z něj"
+          }
+        ]
+      },
+      {
+        "id": "obid-2",
+        "name": "Slepičí vývar se zeleninou, Lívance se skořicí",
+        "imageUrl": "https://www.jidlo.cz/vvv/cz/livance-se-skorici.jpg",
+        "price": "40.00 Kč",
+        "category": "Oběd 2",
+        "location": "Ječná",
+        "allergens": [
+          {
+            "code": "1",
+            "description": "Obiloviny - Obiloviny obsahující lepek"
+          },
+          {
+            "code": "3",
+            "description": "Vejce - Vejce a výrobky z nich"
+          },
+          {
+            "code": "7",
+            "description": "Mléko - Mléko a výrobky z něj"
+          },
+          {
+            "code": "9",
+            "description": "Celer - Celer a výrobky z něj"
           }
         ]
       }

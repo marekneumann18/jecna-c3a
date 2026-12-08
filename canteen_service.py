@@ -8,9 +8,11 @@ import sys
 import os
 import re
 import json
+import html
 import time
 import urllib.request
 import urllib.parse
+from datetime import datetime
 from http.server import HTTPServer, BaseHTTPRequestHandler
 
 # Default configuration
@@ -61,10 +63,12 @@ def clean_food_query_for_image(raw_name: str) -> str:
 
     # Known soup indicators in Czech canteens
     soup_keywords = [
-        "polévka", "vývar", "krém", "čočková", "bramboračka", "gulášová",
+        "polévka", "vývar", "krém", "čočková", "bramboračka", "bramborová", "gulášová",
         "hrachová", "zeleninová", "hovězí", "slepičí", "kuřecí", "rybí",
         "kaldoun", "uzená", "celerová", "krupicí", "pórková", "květáková",
-        "francouzská", "dršťková", "rajčatová", "boršč", "drožďová"
+        "francouzská", "dršťková", "rajčatová", "boršč", "drožďová",
+        "kulajda", "fazolová", "česneková", "brokolicová", "vločková",
+        "pohanková", "jáhlová", "kmínová", "minestrone"
     ]
 
     # If first part looks like a soup and we have subsequent main dishes, prioritize main dish
@@ -88,7 +92,7 @@ def clean_food_query_for_image(raw_name: str) -> str:
     return f"{target} jídlo"
 
 
-def search_image_for_meal(meal_name: str) -> str:
+def search_image_for_meal(meal_name: str, main_dish_hint: str = "") -> str:
     """
     Finds a high-res dish photo:
     1. Checks cache
@@ -97,7 +101,8 @@ def search_image_for_meal(meal_name: str) -> str:
     4. Unsplash API (if UNSPLASH_ACCESS_KEY is set)
     5. Fallback curated food photo
     """
-    search_query = clean_food_query_for_image(meal_name)
+    query_input = main_dish_hint.strip() if main_dish_hint.strip() else meal_name
+    search_query = clean_food_query_for_image(query_input)
     if search_query in IMAGE_CACHE:
         return IMAGE_CACHE[search_query]
 
@@ -136,25 +141,28 @@ def search_image_for_meal(meal_name: str) -> str:
 
     # Direct Bing Image Search scraping (zero-config, high quality)
     try:
-        bing_url = f"https://www.bing.com/images/search?q={urllib.parse.quote(search_query)}&form=HDRSC2&first=1"
+        bing_url = f"https://www.bing.com/images/async?q={urllib.parse.quote(search_query)}&first=1&count=8&adlt=moderate"
         req = urllib.request.Request(bing_url, headers={
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
             "Accept-Language": "cs-CZ,cs;q=0.9,en;q=0.8"
         })
         with urllib.request.urlopen(req, timeout=6) as resp:
-            html = resp.read().decode("utf-8", errors="ignore")
-            # Extract high-res media url from bing results
-            matches = re.findall(r'murl&quot;:&quot;(https?://[^&]+)&quot;', html)
+            html_resp = resp.read().decode("utf-8", errors="ignore")
+            # Extract high-res media url from bing async results
+            matches = re.findall(r'murl&quot;:&quot;(https?://[^&]+)&quot;', html_resp)
             if not matches:
-                matches = re.findall(r'\"murl\":\"(https?://[^\"]+)\"', html)
-            for m in matches:
+                matches = re.findall(r'\"murl\":\"(https?://[^\"]+)\"', html_resp)
+            watermarked = ("alamy.com", "shutterstock.com", "istockphoto.com", "depositphotos.com", "123rf.com", "dreamstime.com")
+            clean_matches = [m for m in matches if not any(w in m.lower() for w in watermarked)]
+            candidates = clean_matches or matches
+            for m in candidates:
                 # Filter out suspicious or bad extensions
                 if any(ext in m.lower() for ext in [".jpg", ".jpeg", ".png", ".webp", "photo", "upload", "img"]):
                     IMAGE_CACHE[search_query] = m
                     return m
-            if matches:
-                IMAGE_CACHE[search_query] = matches[0]
-                return matches[0]
+            if candidates:
+                IMAGE_CACHE[search_query] = candidates[0]
+                return candidates[0]
     except Exception as e:
         print(f"[canteen_service] Bing search error for '{search_query}': {e}", file=sys.stderr)
 
@@ -179,13 +187,13 @@ def fetch_icanteen_menu(canteen_url: str = DEFAULT_CANTEEN_URL, location_filter:
 
     try:
         with urllib.request.urlopen(req, timeout=12) as resp:
-            html = resp.read().decode("utf-8", errors="ignore")
+            page_html = resp.read().decode("utf-8", errors="ignore")
     except Exception as err:
         print(f"[canteen_service] Failed to fetch iCanteen: {err}", file=sys.stderr)
         return []
 
     # Parse days: <div id="day-YYYY-MM-DD" ...>
-    day_matches = list(re.finditer(r'<div id=\"day-(\d{4}-\d{2}-\d{2})\".*?</article>', html, re.DOTALL))
+    day_matches = list(re.finditer(r'<div id=\"day-(\d{4}-\d{2}-\d{2})\".*?</article>', page_html, re.DOTALL))
     print(f"[canteen_service] Found {len(day_matches)} days in calendar.")
 
     results = []
@@ -201,7 +209,7 @@ def fetch_icanteen_menu(canteen_url: str = DEFAULT_CANTEEN_URL, location_filter:
         title_m = re.search(r'<div id=\"day-\d{4}-\d{2}-\d{2}\"[^>]*>(.*?)</div>', day_block, re.DOTALL)
         formatted_day = ""
         if title_m:
-            formatted_day = " ".join(re.sub(r'<.*?>|&nbsp;', ' ', title_m.group(1)).split())
+            formatted_day = " ".join(html.unescape(re.sub(r'<.*?>', ' ', title_m.group(1))).split())
 
         containers = day_block.split('<div class="container">')[1:]
         meals_for_day = []
@@ -227,17 +235,26 @@ def fetch_icanteen_menu(canteen_url: str = DEFAULT_CANTEEN_URL, location_filter:
 
             raw_col = col_m.group(1)
 
-            # Extract allergens
+            # Extract allergens (supports both legacy <span>1</span> and new <span class="alg"><span class="alg-no">1</span></span>)
             allergens = []
-            for alg_m in re.finditer(r'title=\"([^\"]+)\">(\d+)</span>', raw_col):
+            for alg_m in re.finditer(r'title=\"([^\"]+)\"[^>]*>\s*(?:<span[^>]*class=\"alg-no\"[^>]*>)?(\d+)', raw_col):
                 allergens.append({
                     "code": alg_m.group(2),
-                    "description": alg_m.group(1)
+                    "description": " ".join(html.unescape(alg_m.group(1)).split())
                 })
 
             # Clean meal title (strip sub tags and inner HTML)
             cleaned_html = re.sub(r'<sub>.*?</sub>', '', raw_col, flags=re.DOTALL)
-            meal_name = " ".join(re.sub(r'<.*?>', ' ', cleaned_html).split())
+
+            # Extract main dish separately when iCanteen uses <span class="soup-sep">
+            soup_parts = re.split(r'<span[^>]*class=\"soup-sep\"[^>]*>.*?</span>', cleaned_html, maxsplit=1, flags=re.DOTALL)
+            main_dish_hint = ""
+            if len(soup_parts) == 2:
+                main_dish_hint = " ".join(html.unescape(re.sub(r'<.*?>', ' ', soup_parts[1])).split())
+                main_dish_hint = re.sub(r'\s+([,.;:!?])', r'\1', main_dish_hint)
+
+            meal_name = " ".join(html.unescape(re.sub(r'<.*?>', ' ', cleaned_html)).split())
+            meal_name = re.sub(r'\s+([,.;:!?])', r'\1', meal_name)
 
             # Skip empty entries (e.g. days far in advance with empty menu)
             if not meal_name:
@@ -246,7 +263,7 @@ def fetch_icanteen_menu(canteen_url: str = DEFAULT_CANTEEN_URL, location_filter:
             # Fetch image
             image_url = ""
             if fetch_images:
-                image_url = search_image_for_meal(meal_name)
+                image_url = search_image_for_meal(meal_name, main_dish_hint=main_dish_hint)
 
             meal_item = {
                 "id": meal_id,
