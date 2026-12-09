@@ -1,63 +1,5 @@
 [
   {
-    "date": "2026-12-08",
-    "formattedDate": "úterý 08.12.2026",
-    "meals": [
-      {
-        "id": "obid-1",
-        "name": "Hovězí vývar s těstovinami, Vepřová pečeně na houbách, rýže",
-        "imageUrl": "https://static.toprecepty.cz/fotky/recepty/0127/veprove-platky-na-houbach-ala-rostena-s-ryzi-197133-1920-1080-nwo.jpg",
-        "price": "40.00 Kč",
-        "category": "Oběd 1",
-        "location": "Ječná",
-        "allergens": [
-          {
-            "code": "1",
-            "description": "Obiloviny - Obiloviny obsahující lepek"
-          },
-          {
-            "code": "3",
-            "description": "Vejce - Vejce a výrobky z nich"
-          },
-          {
-            "code": "7",
-            "description": "Mléko - Mléko a výrobky z něj"
-          },
-          {
-            "code": "9",
-            "description": "Celer - Celer a výrobky z něj"
-          }
-        ]
-      },
-      {
-        "id": "obid-2",
-        "name": "Hovězí vývar s těstovinami, Špenátové lasagne",
-        "imageUrl": "https://homebydleni.cz/wp-content/uploads/2024/05/iStock-178502379.jpg",
-        "price": "40.00 Kč",
-        "category": "Oběd 2",
-        "location": "Ječná",
-        "allergens": [
-          {
-            "code": "1",
-            "description": "Obiloviny - Obiloviny obsahující lepek"
-          },
-          {
-            "code": "3",
-            "description": "Vejce - Vejce a výrobky z nich"
-          },
-          {
-            "code": "7",
-            "description": "Mléko - Mléko a výrobky z něj"
-          },
-          {
-            "code": "9",
-            "description": "Celer - Celer a výrobky z něj"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "date": "2026-12-09",
     "formattedDate": "středa 09.12.2026",
     "meals": [
@@ -86,7 +28,7 @@
       {
         "id": "obid-2",
         "name": "Hrachová toskánská, Bavorské vdolečky s povidly a tvarohem",
-        "imageUrl": "https://www.nejrecept.cz/upload/24072300_2463c3a1db1985_680.jpg",
+        "imageUrl": "https://www.nejrecept.cz/upload/24072300_2463c3a1db1985_full.jpg",
         "price": "40.00 Kč",
         "category": "Oběd 2",
         "location": "Ječná",
@@ -334,7 +276,7 @@
       {
         "id": "obid-1",
         "name": "Boršč se zakysanou smetanou, Kuřecí roláda plněná listovým špenátem, brambory vařené",
-        "imageUrl": "https://assets.tmecosys.com/image/upload/t_web_rdp_recipe_584x480/img/recipe/ras/Assets/221C77D5-B666-4015-99DC-7D5B9E9C185C/Derivates/F12FC893-5DD8-4364-ADE5-B302744CD998.jpg",
+        "imageUrl": "https://ms3.ostium.cz/instance/web-recepty/jzaySqfp/h397w674t.jpg",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -750,7 +692,7 @@
       {
         "id": "obid-1",
         "name": "Pohanková se zeleninou, Rybí file po mlynářsku, brambory vařené",
-        "imageUrl": "https://assets.tmecosys.com/image/upload/t_web_rdp_recipe_584x480/img/recipe/ras/Assets/221C77D5-B666-4015-99DC-7D5B9E9C185C/Derivates/F12FC893-5DD8-4364-ADE5-B302744CD998.jpg",
+        "imageUrl": "https://ms3.ostium.cz/instance/web-recepty/jzaySqfp/h397w674t.jpg",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
