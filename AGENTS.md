@@ -27,7 +27,7 @@ Always follow this sequence when making changes:
 - `api/menu.js` & `vercel.json`: Node.js Vercel serverless function for `/api/menu` (mirrors `canteen_service.py` scraping/image-matching logic).
 - `canteen_worker.js`: Cloudflare Workers alternative for `/api/menu`.
 - `config.json`: Runtime configuration (`target_class`, `discord_webhook_url`, `check_interval_seconds`, `port`, `notify_on_in_work`, `selected_group`, `last_sent_hashes`). `DISCORD_WEBHOOK_URL` environment variable overrides `discord_webhook_url`.
-- `.github/workflows/discord-notifier.yml`: Runs `python3 supl_service.py --cron` every 30 min Mon–Fri (05:00–19:00 UTC) using `secrets.DISCORD_WEBHOOK_URL`.
+- `.github/workflows/discord-notifier.yml`: Runs `python3 supl_service.py --cron` daily at 06:00 and 18:00 UTC using `secrets.DISCORD_WEBHOOK_URL`.
 - `.github/workflows/canteen-updater.yml`: Runs `python3 canteen_service.py --fetch` Mon–Fri at 05:00 UTC and commits updated `canteen_menu.json` and `static/canteen_menu.json`.
 
 ## Critical Conventions & Gotchas

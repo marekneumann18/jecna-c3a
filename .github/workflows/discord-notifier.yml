@@ -2,8 +2,9 @@ name: Ječná C3a Suplování Notifier
 
 on:
   schedule:
-    # Run every 30 minutes Monday to Friday from 05:00 to 19:00 UTC
-    - cron: '*/30 5-19 * * 1-5'
+    # Run daily at 06:00 and 18:00 UTC
+    - cron: '0 6 * * *'
+    - cron: '0 18 * * *'
   workflow_dispatch: # Allows manual trigger from GitHub UI
 
 jobs:

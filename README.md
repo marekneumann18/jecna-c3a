@@ -46,7 +46,7 @@ V repozitáři je připravený automatický workflow `.github/workflows/discord-
 4. Do pole **Secret** vlož svou URL adresu Discord webhooku.
 5. Klikni na **Add secret**.
 
-Hotovo! GitHub Actions bude od pondělí do pátku každých 30 minut automaticky kontrolovat suplování pro C3a a v případě změn ti pošle zprávu do Discordu.
+Hotovo! GitHub Actions bude každý den v 06:00 a 18:00 UTC automaticky kontrolovat suplování pro C3a a v případě změn ti pošle zprávu do Discordu.
 
 ---
 
