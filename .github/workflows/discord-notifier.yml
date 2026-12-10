@@ -2,9 +2,14 @@ name: Ječná C3a Suplování Notifier
 
 on:
   schedule:
-    # Run daily at 06:00 and 18:00 UTC
-    - cron: '0 6 * * *'
-    - cron: '0 18 * * *'
+    # Run daily at 06:00 and 18:00 Prague time (CET/CEST).
+    # GitHub cron is UTC-only, so cover both offsets:
+    #   04:00 UTC = 06:00 CEST, 05:00 UTC = 06:00 CET
+    #   16:00 UTC = 18:00 CEST, 17:00 UTC = 18:00 CET
+    - cron: '0 4 * * *'
+    - cron: '0 5 * * *'
+    - cron: '0 16 * * *'
+    - cron: '0 17 * * *'
   workflow_dispatch: # Allows manual trigger from GitHub UI
 
 jobs:
