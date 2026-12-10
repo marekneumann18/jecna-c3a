@@ -1,55 +1,5 @@
 [
   {
-    "date": "2026-12-09",
-    "formattedDate": "středa 09.12.2026",
-    "meals": [
-      {
-        "id": "obid-1",
-        "name": "Hrachová toskánská, Francouzské brambory, okurkový salát",
-        "imageUrl": "https://www.skolnirestaurantcb.cz/wp-content/uploads/2021/05/francouzske-brambory-a-okurkovy-salat-scaled.jpeg",
-        "price": "40.00 Kč",
-        "category": "Oběd 1",
-        "location": "Ječná",
-        "allergens": [
-          {
-            "code": "1",
-            "description": "Obiloviny - Obiloviny obsahující lepek"
-          },
-          {
-            "code": "3",
-            "description": "Vejce - Vejce a výrobky z nich"
-          },
-          {
-            "code": "7",
-            "description": "Mléko - Mléko a výrobky z něj"
-          }
-        ]
-      },
-      {
-        "id": "obid-2",
-        "name": "Hrachová toskánská, Bavorské vdolečky s povidly a tvarohem",
-        "imageUrl": "https://www.nejrecept.cz/upload/24072300_2463c3a1db1985_full.jpg",
-        "price": "40.00 Kč",
-        "category": "Oběd 2",
-        "location": "Ječná",
-        "allergens": [
-          {
-            "code": "1",
-            "description": "Obiloviny - Obiloviny obsahující lepek"
-          },
-          {
-            "code": "3",
-            "description": "Vejce - Vejce a výrobky z nich"
-          },
-          {
-            "code": "7",
-            "description": "Mléko - Mléko a výrobky z něj"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "date": "2026-12-10",
     "formattedDate": "čtvrtek 10.12.2026",
     "meals": [
@@ -276,7 +226,7 @@
       {
         "id": "obid-1",
         "name": "Boršč se zakysanou smetanou, Kuřecí roláda plněná listovým špenátem, brambory vařené",
-        "imageUrl": "https://ms3.ostium.cz/instance/web-recepty/jzaySqfp/h397w674t.jpg",
+        "imageUrl": "https://dam.production.vlm.nmheagle.sk/api/image/1366x910/2eb/2eb61261-d823-4b4b-944c-8d10509a787b.jpeg",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -692,7 +642,7 @@
       {
         "id": "obid-1",
         "name": "Pohanková se zeleninou, Rybí file po mlynářsku, brambory vařené",
-        "imageUrl": "https://ms3.ostium.cz/instance/web-recepty/jzaySqfp/h397w674t.jpg",
+        "imageUrl": "https://dam.production.vlm.nmheagle.sk/api/image/1366x910/2eb/2eb61261-d823-4b4b-944c-8d10509a787b.jpeg",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -834,7 +784,7 @@
       {
         "id": "obid-2",
         "name": "Vločková, Gratinovaná zelenina",
-        "imageUrl": "https://www.toprecepty.cz/fotky/recepty/0090/gratinovana-zelenina-177944-1920-1080.jpg",
+        "imageUrl": "https://static.toprecepty.cz/fotky/recepty/0119/zelenina-dusena-na-slanine-a-zapecena-se-syrem-192840-413-295-exact.jpg",
         "price": "40.00 Kč",
         "category": "Oběd 2",
         "location": "Ječná",
@@ -912,7 +862,7 @@
       {
         "id": "obid-1",
         "name": "Slepičí vývar se zeleninou, Pražská hovězí pečeně, rýže",
-        "imageUrl": "http://www.malaindie.cz/images/about/carousel/Ryze.jpg",
+        "imageUrl": "https://www.jidlo.cz/vi/cz/smazena-ryze-s-kurecim-masem.jpg",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -934,7 +884,7 @@
       {
         "id": "obid-2",
         "name": "Slepičí vývar se zeleninou, Lívance se skořicí",
-        "imageUrl": "https://i.pinimg.com/originals/d8/14/9c/d8149c1b34e56c2c343b96fa4cbe8350.jpg",
+        "imageUrl": "https://static.toprecepty.cz/fotky/recepty/0772/livance-se-skorici-258267-413-234-exact.jpg",
         "price": "40.00 Kč",
         "category": "Oběd 2",
         "location": "Ječná",
