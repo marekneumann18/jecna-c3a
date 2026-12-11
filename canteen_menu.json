@@ -1,63 +1,5 @@
 [
   {
-    "date": "2026-12-10",
-    "formattedDate": "čtvrtek 10.12.2026",
-    "meals": [
-      {
-        "id": "obid-1",
-        "name": "Slepičí vývar s droby, Thajské zelené kari s kokosovým krémem, tofu, klíčky, bambusem, rýže jasmínová",
-        "imageUrl": "https://varecha.pravda.sk/usercontent/images/velky-recept74774_1506074069.jpg",
-        "price": "40.00 Kč",
-        "category": "Oběd 1",
-        "location": "Ječná",
-        "allergens": [
-          {
-            "code": "4",
-            "description": "Ryby - Ryby a výrobky z nich"
-          },
-          {
-            "code": "6",
-            "description": "Sójové boby (sója) - Sójové boby (sója) a výrobky z nich"
-          },
-          {
-            "code": "7",
-            "description": "Mléko - Mléko a výrobky z něj"
-          },
-          {
-            "code": "9",
-            "description": "Celer - Celer a výrobky z něj"
-          }
-        ]
-      },
-      {
-        "id": "obid-2",
-        "name": "Slepičí vývar s droby, Smažený hermelín, brambory vařené, tatarská omáčka",
-        "imageUrl": "https://bestrecepty.cz/wp-content/uploads/2021/07/217867023_6183519378349768_538821637579438868_n-1024x727.jpg",
-        "price": "40.00 Kč",
-        "category": "Oběd 2",
-        "location": "Ječná",
-        "allergens": [
-          {
-            "code": "3",
-            "description": "Vejce - Vejce a výrobky z nich"
-          },
-          {
-            "code": "7",
-            "description": "Mléko - Mléko a výrobky z něj"
-          },
-          {
-            "code": "9",
-            "description": "Celer - Celer a výrobky z něj"
-          },
-          {
-            "code": "10",
-            "description": "Hořčice - Hořčice a výrobky z ní"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "date": "2026-12-11",
     "formattedDate": "pátek 11.12.2026",
     "meals": [
@@ -226,7 +168,7 @@
       {
         "id": "obid-1",
         "name": "Boršč se zakysanou smetanou, Kuřecí roláda plněná listovým špenátem, brambory vařené",
-        "imageUrl": "https://dam.production.vlm.nmheagle.sk/api/image/1366x910/2eb/2eb61261-d823-4b4b-944c-8d10509a787b.jpeg",
+        "imageUrl": "https://ms3.ostium.cz/instance/web-recepty/jzaySqfp/h397w674t.jpg",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -642,7 +584,7 @@
       {
         "id": "obid-1",
         "name": "Pohanková se zeleninou, Rybí file po mlynářsku, brambory vařené",
-        "imageUrl": "https://dam.production.vlm.nmheagle.sk/api/image/1366x910/2eb/2eb61261-d823-4b4b-944c-8d10509a787b.jpeg",
+        "imageUrl": "https://ms3.ostium.cz/instance/web-recepty/jzaySqfp/h397w674t.jpg",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -784,7 +726,7 @@
       {
         "id": "obid-2",
         "name": "Vločková, Gratinovaná zelenina",
-        "imageUrl": "https://static.toprecepty.cz/fotky/recepty/0119/zelenina-dusena-na-slanine-a-zapecena-se-syrem-192840-413-295-exact.jpg",
+        "imageUrl": "https://www.toprecepty.cz/fotky/recepty/0090/gratinovana-zelenina-177944-1920-1080.jpg",
         "price": "40.00 Kč",
         "category": "Oběd 2",
         "location": "Ječná",
@@ -862,7 +804,7 @@
       {
         "id": "obid-1",
         "name": "Slepičí vývar se zeleninou, Pražská hovězí pečeně, rýže",
-        "imageUrl": "https://www.jidlo.cz/vi/cz/smazena-ryze-s-kurecim-masem.jpg",
+        "imageUrl": "http://www.malaindie.cz/images/about/carousel/Ryze.jpg",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -884,7 +826,7 @@
       {
         "id": "obid-2",
         "name": "Slepičí vývar se zeleninou, Lívance se skořicí",
-        "imageUrl": "https://static.toprecepty.cz/fotky/recepty/0772/livance-se-skorici-258267-413-234-exact.jpg",
+        "imageUrl": "https://i.pinimg.com/originals/d8/14/9c/d8149c1b34e56c2c343b96fa4cbe8350.jpg",
         "price": "40.00 Kč",
         "category": "Oběd 2",
         "location": "Ječná",
