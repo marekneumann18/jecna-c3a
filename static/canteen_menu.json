@@ -1,63 +1,5 @@
 [
   {
-    "date": "2026-12-11",
-    "formattedDate": "pátek 11.12.2026",
-    "meals": [
-      {
-        "id": "obid-1",
-        "name": "Bramborová, Dalmátské čufty, rajská omáčka, houskové knedlíky",
-        "imageUrl": "https://cdn.recepty.eu/img/food/pictures/zahranicni/cufty-s-rajskou-omackou.jpg",
-        "price": "40.00 Kč",
-        "category": "Oběd 1",
-        "location": "Ječná",
-        "allergens": [
-          {
-            "code": "1",
-            "description": "Obiloviny - Obiloviny obsahující lepek"
-          },
-          {
-            "code": "3",
-            "description": "Vejce - Vejce a výrobky z nich"
-          },
-          {
-            "code": "7",
-            "description": "Mléko - Mléko a výrobky z něj"
-          },
-          {
-            "code": "9",
-            "description": "Celer - Celer a výrobky z něj"
-          }
-        ]
-      },
-      {
-        "id": "obid-2",
-        "name": "Bramborová, Zelné flíčky se slaninou, červená řepa",
-        "imageUrl": "https://static.toprecepty.cz/fotky/recepty/0151/slaninove-flicky-s-dusenym-zelim-210076-670-377-nw.jpg",
-        "price": "40.00 Kč",
-        "category": "Oběd 2",
-        "location": "Ječná",
-        "allergens": [
-          {
-            "code": "1",
-            "description": "Obiloviny - Obiloviny obsahující lepek"
-          },
-          {
-            "code": "3",
-            "description": "Vejce - Vejce a výrobky z nich"
-          },
-          {
-            "code": "7",
-            "description": "Mléko - Mléko a výrobky z něj"
-          },
-          {
-            "code": "9",
-            "description": "Celer - Celer a výrobky z něj"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "date": "2026-12-14",
     "formattedDate": "pondělí 14.12.2026",
     "meals": [
@@ -168,7 +110,7 @@
       {
         "id": "obid-1",
         "name": "Boršč se zakysanou smetanou, Kuřecí roláda plněná listovým špenátem, brambory vařené",
-        "imageUrl": "https://ms3.ostium.cz/instance/web-recepty/jzaySqfp/h397w674t.jpg",
+        "imageUrl": "https://dam.production.vlm.nmheagle.sk/api/image/1366x910/2eb/2eb61261-d823-4b4b-944c-8d10509a787b.jpeg",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -252,7 +194,7 @@
       {
         "id": "obid-1",
         "name": "Z kostí s kapáním, Treska na rajčatech, šťouchané brambory s cibulkou",
-        "imageUrl": "https://static.toprecepty.cz/fotky/images/11/10740-524-295-exact.jpg",
+        "imageUrl": "https://1gr.cz/fotky/idnes/22/112/cl8h/JVE86dc9c_10245_100326680.jpg",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -356,7 +298,7 @@
       {
         "id": "obid-1",
         "name": "Minestrone - italská zeleninová, Bulgureto s míchanou zeleninou",
-        "imageUrl": "https://static.toprecepty.cz/fotky/recepty/0755/bulgur-s-opecenou-zeleninou-a-zampiony-256562-1920-1080-original.jpg",
+        "imageUrl": "https://vareni-production-cdn.xsd.cz/obrazky/recepty/17144/6d19011c-4b21-42f4-8db7-9b0740f15a00-velky.jpg",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -526,7 +468,7 @@
       {
         "id": "obid-1",
         "name": "Kmínová s vejcem, Uzené maso, hrachová kaše",
-        "imageUrl": "https://varimedobroty.cz/wp-content/uploads/2023/06/hrachova-kase-uzene.jpg",
+        "imageUrl": "https://vareni-production-cdn.xsd.cz/obrazky/recepty/14907/c85ec9d1-3444-4a02-886c-53533d605051-velky.jpg",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -584,7 +526,7 @@
       {
         "id": "obid-1",
         "name": "Pohanková se zeleninou, Rybí file po mlynářsku, brambory vařené",
-        "imageUrl": "https://ms3.ostium.cz/instance/web-recepty/jzaySqfp/h397w674t.jpg",
+        "imageUrl": "https://dam.production.vlm.nmheagle.sk/api/image/1366x910/2eb/2eb61261-d823-4b4b-944c-8d10509a787b.jpeg",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -826,7 +768,7 @@
       {
         "id": "obid-2",
         "name": "Slepičí vývar se zeleninou, Lívance se skořicí",
-        "imageUrl": "https://i.pinimg.com/originals/d8/14/9c/d8149c1b34e56c2c343b96fa4cbe8350.jpg",
+        "imageUrl": "https://www.petitchef.cz/imgupl/recipe/livance-se-skorici-pro-milovniky-skorice--lg-485053p822507.webp",
         "price": "40.00 Kč",
         "category": "Oběd 2",
         "location": "Ječná",
