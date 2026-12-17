@@ -1,33 +1,5 @@
 [
   {
-    "date": "2026-12-16",
-    "formattedDate": "středa 16.12.2026",
-    "meals": [
-      {
-        "id": "obid-1",
-        "name": "Boršč se zakysanou smetanou, Kuřecí roláda plněná listovým špenátem, brambory vařené",
-        "imageUrl": "https://ms3.ostium.cz/instance/web-recepty/jzaySqfp/h397w674t.jpg",
-        "price": "40.00 Kč",
-        "category": "Oběd 1",
-        "location": "Ječná",
-        "allergens": [
-          {
-            "code": "1",
-            "description": "Obiloviny - Obiloviny obsahující lepek"
-          },
-          {
-            "code": "7",
-            "description": "Mléko - Mléko a výrobky z něj"
-          },
-          {
-            "code": "9",
-            "description": "Celer - Celer a výrobky z něj"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "date": "2026-12-17",
     "formattedDate": "čtvrtek 17.12.2026",
     "meals": [
@@ -90,7 +62,7 @@
       {
         "id": "obid-1",
         "name": "Z kostí s kapáním, Treska na rajčatech, šťouchané brambory s cibulkou",
-        "imageUrl": "https://static.toprecepty.cz/fotky/images/11/10740-524-295-exact.jpg",
+        "imageUrl": "https://i.pinimg.com/originals/d6/a6/b0/d6a6b084fd9b8e9755ace10d91b69997.jpg",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -274,7 +246,7 @@
       {
         "id": "obid-2",
         "name": "S drožďovými nočky, Těstovinový salát s tuňákem a zeleninou",
-        "imageUrl": "https://eu.tastescdn.net/thumbor/b9OyWSzBeg_ymMb-orJcdX_-JUM=/1050x1050/filters:quality(65):brightness(2):contrast(2):rgb(2,-2,0):sharpen(0.2,0.2,true)/cz/recipe/NpS0T2ppC8wVfy9s7CWV/100d0483381137c674cfb55fcc805f.jpeg",
+        "imageUrl": "https://varimedobroty.cz/wp-content/uploads/2022/06/testovinovy-salat-tunak.jpg",
         "price": "40.00 Kč",
         "category": "Oběd 2",
         "location": "Ječná",
@@ -510,7 +482,7 @@
       {
         "id": "obid-2",
         "name": "Kulajda s vejcem a bramborem, Fazolový kotlík, chléb",
-        "imageUrl": "https://www.skolnirestaurantcb.cz/wp-content/uploads/2023/10/Fazolovy-kotlik-chleb-scaled.jpg",
+        "imageUrl": "https://1gr.cz/fotky/idnes/19/033/cl5/KIT7a24c2_auer_media2019_01_JZCZ01004_6C_34015.jpg",
         "price": "40.00 Kč",
         "category": "Oběd 2",
         "location": "Ječná",
