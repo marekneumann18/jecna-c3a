@@ -20,10 +20,16 @@ jobs:
 
       - name: Send one test embed
         env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          S_DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          S_DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          S_WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          S_SUPL_WEBHOOK_URL: ${{ secrets.SUPL_WEBHOOK_URL }}
+          V_DISCORD_WEBHOOK_URL: ${{ vars.DISCORD_WEBHOOK_URL }}
+          V_DISCORD_WEBHOOK: ${{ vars.DISCORD_WEBHOOK }}
+          V_WEBHOOK_URL: ${{ vars.WEBHOOK_URL }}
         run: |
           python3 - <<'PY'
-          import os, sys, json
+          import os, sys
           sys.path.insert(0, ".")
           import supl_service as s
 
@@ -35,15 +41,25 @@ jobs:
               print(msg, file=sys.stderr, flush=True)
               print(f"::error::{str(msg)[:400]}", flush=True)
 
-          url = os.environ.get("DISCORD_WEBHOOK_URL", "")
-          note(f"secret configured: {bool(url)} (len {len(url)})")
+          # nikdy netiskne hodnotu, jen jestli je nastavená a jak je dlouhá
+          candidates = {k: v for k, v in os.environ.items() if k.startswith(("S_", "V_"))}
+          for k in sorted(candidates):
+              note(f"{k}: {'SET' if candidates[k] else 'empty'} (len {len(candidates[k])})")
+
+          url = ""
+          used = ""
+          for k in sorted(candidates, key=lambda x: (x.startswith("V_"), x)):
+              if candidates[k].startswith("https://"):
+                  url, used = candidates[k], k
+                  break
+
           if not url:
-              err("DISCORD_WEBHOOK_URL secret is empty/missing")
+              err("no webhook found in tested secret/variable names")
               sys.exit(1)
 
+          note(f"using {used}")
           raw = s.fetch_raw_api_data()
           days = s.parse_schedule_for_class(raw, "C3a")["days"]
-          note(f"upcoming days in API: {len(days)}")
           if not days:
               err("no upcoming days in API payload")
               sys.exit(1)
