@@ -38,3 +38,5 @@ jobs:
           print("date:", days[0]["date"], "| ok:", ok, "|", msg)
           sys.exit(0 if ok else 1)
           PY
+
+# retrigger
