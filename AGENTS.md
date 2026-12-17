@@ -22,12 +22,13 @@ Always follow this sequence when making changes:
 - `timetable_c3a.json` & `static/timetable_c3a.json`: Regular weekly timetable for `C3a` (days `"0"`–`"4"`, periods `"1"`–`"10"`) and subject mappings.
 - `canteen_menu.json` & `static/canteen_menu.json`: Cached iCanteen menu JSON with matched dish image URLs.
 - `server.py`: Local `ThreadingHTTPServer` (default port `8080`, configurable via CLI arg or `config.json`). Serves static files from `static/`, exposes `/api/data`, `/api/config`, `/api/timetable`, `/api/menu`, `/api/test-discord`, `/api/check-now`, and runs a background watcher thread.
-- `supl_service.py`: Substitution fetcher, parser, MD5 state-hash change detector, and Discord webhook notifier. Uses only Python stdlib (`urllib`, `json`, `hashlib`, `re`).
+- `supl_service.py`: Substitution fetcher, parser, change detector, and Discord webhook notifier. Uses only Python stdlib (`urllib`, `json`, `hashlib`, `re`).
+- `state/supl_state.json`: Persistent notification state — for each date it lists which phases were already sent (`"in_work"` = předběžný rozvrh v přípravě, `"final"` = hotový rozvrh). **Tracked in git** so the state survives between GitHub Actions runs; without it every run re-sends the same message. Entries older than 21 days are pruned automatically.
 - `canteen_service.py`: iCanteen HTML scraper, meal name cleaner, image matcher, and optional standalone HTTP server (default port `8082`). Writes output to both `canteen_menu.json` and `static/canteen_menu.json`.
 - `api/menu.js` & `vercel.json`: Node.js Vercel serverless function for `/api/menu` (mirrors `canteen_service.py` scraping/image-matching logic).
 - `canteen_worker.js`: Cloudflare Workers alternative for `/api/menu`.
-- `config.json`: Runtime configuration (`target_class`, `discord_webhook_url`, `check_interval_seconds`, `port`, `notify_on_in_work`, `selected_group`, `last_sent_hashes`). `DISCORD_WEBHOOK_URL` environment variable overrides `discord_webhook_url`.
-- `.github/workflows/discord-notifier.yml`: Runs `python3 supl_service.py --cron` daily at 06:00 and 18:00 Prague time (UTC crons 04:00, 05:00, 16:00, 17:00 to cover CET/CEST) using `secrets.DISCORD_WEBHOOK_URL`.
+- `config.json`: Runtime configuration (`target_class`, `discord_webhook_url`, `check_interval_seconds`, `port`, `notify_on_in_work`, `selected_group`). `DISCORD_WEBHOOK_URL` environment variable overrides `discord_webhook_url`.
+- `.github/workflows/discord-notifier.yml`: Runs `python3 supl_service.py --cron` every 30 min Mon–Fri (05:00–19:00 UTC) using `secrets.DISCORD_WEBHOOK_URL`, then commits the updated `state/supl_state.json` back to `main` (`permissions: contents: write`).
 - `.github/workflows/canteen-updater.yml`: Runs `python3 canteen_service.py --fetch` Mon–Fri at 05:00 UTC and commits updated `canteen_menu.json` and `static/canteen_menu.json`.
 
 ## Critical Conventions & Gotchas
@@ -43,17 +44,27 @@ Always follow this sequence when making changes:
 4. **Canteen Scraper Parity**:
    - The iCanteen scraping and Bing image-matching logic is implemented in three places: `canteen_service.py` (Python), `api/menu.js` (Vercel Node.js), and `canteen_worker.js` (Cloudflare Worker). Keep parsing/URL normalization changes aligned across them if modifying canteen behavior.
 5. **Sensitive / Stateful Files**:
-   - `config.json` is tracked in git and holds `discord_webhook_url` and `last_sent_hashes`. Be careful not to overwrite or leak webhook URLs when editing or committing.
+   - `config.json` is tracked in git and holds `discord_webhook_url`. Be careful not to overwrite or leak webhook URLs when editing or committing.
+   - `state/supl_state.json` is tracked in git on purpose: the GitHub Actions runner is ephemeral, so the notification state must live in the repository. Do not add it to `.gitignore`.
+6. **Notification Budget (max 2 messages per day and class)**:
+   - `supl_service.py` sends at most one message for the `in_work` phase (předběžný rozvrh v přípravě) and one for the `final` phase. Repeats and later content tweaks inside the same phase are suppressed via `state/supl_state.json`, so the cron can run as often as needed.
+   - `notify_on_in_work: false` in `config.json` skips the příprava message and keeps only the final one.
+   - Never send when `has_changes` is false (nothing for the target class) — that keeps quiet days silent.
 
 ## Common Commands
 - **Run local server** (from `jecna-c3a/`):
   ```bash
   python3 server.py 8080
   ```
-- **Run substitution check once** (`--force` sends test notifications regardless of hash):
+- **Run substitution check once** (`--force` sends test notifications regardless of the state, `--dry-run` only prints what would be sent):
   ```bash
   python3 supl_service.py
+  python3 supl_service.py --dry-run
   python3 supl_service.py --force
+  ```
+- **Run tests** (checks the "max 2 messages per day" rule; uses a temporary state file):
+  ```bash
+  python3 -m unittest test_supl_service -v
   ```
 - **Fetch & update iCanteen menu JSONs** (updates both root and `static/`):
   ```bash

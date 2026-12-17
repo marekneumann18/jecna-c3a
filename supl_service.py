@@ -3,12 +3,20 @@ import os
 import re
 import urllib.request
 import urllib.error
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 import hashlib
 
 API_URL = "https://jecnarozvrh.jzitnik.dev/versioned/v3"
 CONFIG_FILE = os.path.join(os.path.dirname(__file__), "config.json")
 TIMETABLE_FILE = os.path.join(os.path.dirname(__file__), "timetable_c3a.json")
+
+# Persistent notification state (which phase of a day was already sent).
+# Must survive between runs -> tracked in git and committed back by the workflow.
+# Override with SUPL_STATE_FILE (used by tests / alternative deployments).
+STATE_FILE = os.environ.get("SUPL_STATE_FILE") or os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "state", "supl_state.json"
+)
+STATE_KEEP_DAYS = 21
 
 PERIOD_TIMES = [
     ("1. hodina", "07:30 – 08:15"),
@@ -51,8 +59,7 @@ def load_config():
         "check_interval_seconds": 300,
         "port": 8080,
         "notify_on_in_work": True,
-        "selected_group": "all",
-        "last_sent_hashes": {}
+        "selected_group": "all"
     }
     if os.path.exists(CONFIG_FILE):
         try:
@@ -74,6 +81,41 @@ def save_config(cfg):
             json.dump(cfg, f, indent=2, ensure_ascii=False)
     except Exception as e:
         print(f"Chyba při ukládání config.json: {e}")
+
+
+def load_state():
+    """Načte, které fáze dnů už byly odeslány: {datum: {"in_work", "final"}}."""
+    if not os.path.exists(STATE_FILE):
+        return {}
+    try:
+        with open(STATE_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        days = data.get("days", data) if isinstance(data, dict) else {}
+        state = {}
+        for date_key, phases in days.items():
+            if isinstance(phases, list):
+                state[date_key] = set(phases)
+            elif isinstance(phases, str):  # tolerance for a plain string
+                state[date_key] = {phases}
+        return state
+    except Exception as e:
+        print(f"Chyba při čtení stavu {STATE_FILE}: {e}")
+        return {}
+
+
+def save_state(state):
+    """Uloží stav odesílání (staré dny se zahazují, soubor zůstává malý)."""
+    try:
+        parent = os.path.dirname(STATE_FILE)
+        if parent:
+            os.makedirs(parent, exist_ok=True)
+        cutoff = (datetime.now() - timedelta(days=STATE_KEEP_DAYS)).strftime("%Y-%m-%d")
+        days = {k: sorted(v) for k, v in sorted(state.items()) if k >= cutoff and v}
+        with open(STATE_FILE, "w", encoding="utf-8") as f:
+            json.dump({"version": 1, "days": days}, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+    except Exception as e:
+        print(f"Chyba při ukládání stavu {STATE_FILE}: {e}")
 
 
 def format_czech_date(date_str):
@@ -434,12 +476,18 @@ def send_discord_webhook(webhook_url, payload):
         return False, f"Chyba při odesílání na Discord: {str(e)}"
 
 
-def check_and_notify_changes(force_notify=False):
+def check_and_notify_changes(force_notify=False, dry_run=False):
+    """Zkontroluje suplování a pošle maximálně 2 zprávy na den a třídu.
+
+    Fáze dne: "in_work" (předběžný rozvrh v přípravě) a "final" (hotový rozvrh).
+    Každá fáze se odešle jen jednou — stav přežívá mezi spuštěními ve STATE_FILE.
+    """
     cfg = load_config()
     webhook_url = cfg.get("discord_webhook_url", "").strip()
     target_class = cfg.get("target_class", "C3a")
     notify_on_in_work = cfg.get("notify_on_in_work", True)
-    last_hashes = cfg.get("last_sent_hashes", {})
+
+    notified = load_state()
 
     raw_data = fetch_raw_api_data()
     parsed = parse_schedule_for_class(raw_data, target_class=target_class)
@@ -449,29 +497,52 @@ def check_and_notify_changes(force_notify=False):
 
     for day in parsed["days"]:
         date_key = day["date"]
-        day_hash = day["day_hash"]
         in_work = day["in_work"]
         has_changes = day["has_changes"]
 
-        should_notify_day = has_changes and (notify_on_in_work or not in_work)
-        is_new_or_changed = (date_key not in last_hashes) or (last_hashes[date_key] != day_hash)
+        phase = "in_work" if in_work else "final"
+        sent_phases = notified.setdefault(date_key, set())
 
-        if (is_new_or_changed and should_notify_day) or force_notify:
-            if webhook_url:
-                payload = create_discord_payload(day, target_class=target_class, is_test=force_notify)
-                ok, msg = send_discord_webhook(webhook_url, payload)
-                if ok:
-                    last_hashes[date_key] = day_hash
-                    sent_count += 1
-                    notifications_log.append(f"{date_key}: Odesláno ({msg})")
-                else:
-                    notifications_log.append(f"{date_key}: Chyba odeslání ({msg})")
-            else:
-                notifications_log.append(f"{date_key}: Zjištěna změna, ale chybí Discord Webhook URL")
-                last_hashes[date_key] = day_hash
+        should_send = False
+        if force_notify:
+            should_send, reason = True, "test (--force)"
+        elif not has_changes:
+            reason = f"žádné změny pro {target_class}"
+        elif phase == "in_work" and not notify_on_in_work:
+            sent_phases.add("in_work")  # příprava vypnutá -> neposílat, jen si to poznamenat
+            reason = "příprava je vypnutá (notify_on_in_work=false)"
+        elif phase in sent_phases:
+            reason = f"{'předběžný rozvrh' if in_work else 'finální rozvrh'} už byl odeslán"
+        else:
+            should_send, reason = True, "předběžný rozvrh (v přípravě)" if in_work else "finální rozvrh"
 
-    cfg["last_sent_hashes"] = last_hashes
-    save_config(cfg)
+        if not should_send:
+            notifications_log.append(f"{date_key}: přeskočeno — {reason}")
+            continue
+
+        payload = create_discord_payload(day, target_class=target_class, is_test=force_notify)
+
+        if dry_run:
+            title = payload["embeds"][0].get("title", "")
+            notifications_log.append(f"{date_key}: [DRY-RUN] poslalo by se „{title}“ ({reason})")
+            continue
+
+        if not webhook_url:
+            notifications_log.append(f"{date_key}: změna nalezena, ale chybí Discord Webhook URL")
+            continue
+
+        ok, msg = send_discord_webhook(webhook_url, payload)
+        if ok:
+            sent_count += 1
+            if not force_notify:
+                sent_phases.add(phase)
+            notifications_log.append(f"{date_key}: odesláno ({reason})")
+        else:
+            # při chybě se stav neukládá -> zkusí se to při další kontrole
+            notifications_log.append(f"{date_key}: chyba odeslání ({msg})")
+
+    if not dry_run:
+        save_state(notified)
 
     return {
         "sent_count": sent_count,
@@ -482,8 +553,12 @@ def check_and_notify_changes(force_notify=False):
 
 if __name__ == "__main__":
     import sys
-    print("Spouštím kontrolu suplování pro C3a...")
-    res = check_and_notify_changes(force_notify="--force" in sys.argv)
+    args = sys.argv[1:]
+    force = "--force" in args
+    dry_run = "--dry-run" in args
+
+    print(f"Spouštím kontrolu suplování pro C3a... (stav: {STATE_FILE})")
+    res = check_and_notify_changes(force_notify=force, dry_run=dry_run)
     print(f"Výsledek: odesláno {res['sent_count']} notifikací.")
     for l in res["logs"]:
         print(f" - {l}")

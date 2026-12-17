@@ -2,15 +2,14 @@ name: Ječná C3a Suplování Notifier
 
 on:
   schedule:
-    # Run daily at 06:00 and 18:00 Prague time (CET/CEST).
-    # GitHub cron is UTC-only, so cover both offsets:
-    #   04:00 UTC = 06:00 CEST, 05:00 UTC = 06:00 CET
-    #   16:00 UTC = 18:00 CEST, 17:00 UTC = 18:00 CET
-    - cron: '0 4 * * *'
-    - cron: '0 5 * * *'
-    - cron: '0 16 * * *'
-    - cron: '0 17 * * *'
+    # Kontrola každých 30 minut, pondělí–pátek 05:00–19:00 UTC (06:00–20:00 Praha).
+    # Častá kontrola nevadí: supl_service.py posílá max. 2 zprávy na den a třídu
+    # (jednou „v přípravě“, jednou finální rozvrh) díky stavu v state/supl_state.json.
+    - cron: '*/30 5-19 * * 1-5'
   workflow_dispatch: # Allows manual trigger from GitHub UI
+
+permissions:
+  contents: write
 
 jobs:
   check-and-notify:
@@ -29,3 +28,23 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
           python3 supl_service.py --cron
+
+      - name: Persist notification state
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add state/supl_state.json
+          if git diff --staged --quiet; then
+            echo "Stav se nezměnil, není co ukládat."
+            exit 0
+          fi
+          git commit -m "chore(supl): update notification state [skip ci]"
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then
+              exit 0
+            fi
+            echo "Push se nepovedl, zkouším znovu (pokus $attempt)…"
+            sleep 5
+          done
+          echo "Stav se nepodařilo uložit do repa." >&2
+          exit 1
