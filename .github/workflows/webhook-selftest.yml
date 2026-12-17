@@ -1,0 +1,40 @@
+name: Webhook selftest (docasne)
+# Dočasný workflow pro ověření, že secrets.DISCORD_WEBHOOK_URL funguje.
+# Po ověření se soubor maže.
+
+on:
+  push:
+    paths:
+      - .github/workflows/webhook-selftest.yml
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Send one test embed
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          sys.path.insert(0, ".")
+          import supl_service as s
+          url = os.environ.get("DISCORD_WEBHOOK_URL", "")
+          print("secret configured:", bool(url))
+          raw = s.fetch_raw_api_data()
+          days = s.parse_schedule_for_class(raw, "C3a")["days"]
+          if not days:
+              print("no upcoming days in API payload")
+              sys.exit(1)
+          payload = s.create_discord_payload(days[0], "C3a", is_test=True)
+          ok, msg = s.send_discord_webhook(url, payload)
+          print("date:", days[0]["date"], "| ok:", ok, "|", msg)
+          sys.exit(0 if ok else 1)
+          PY
