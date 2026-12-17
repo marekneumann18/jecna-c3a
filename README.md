@@ -53,6 +53,8 @@ Hotovo! GitHub Actions bude od pondělí do pátku (každých 30 minut mezi 06:0
 
 Opakované kontroly, které najdou stejný stav, už nic neposílají. Které fáze už byly odeslány, si workflow pamatuje v souboru `state/supl_state.json`, který si sám ukládá zpět do repa.
 
+Navíc: pokud škola **finální rozvrh po zveřejnění ještě změní**, dorazí jedna aktualizační zpráva s 🔄 v názvu (a další už ne, dokud se obsah zase nezmění). Tuhle aktualizaci lze v `config.json` vypnout přes `"notify_on_final_update": false`; přípravu zase přes `"notify_on_in_work": false`.
+
 ---
 
 ## 💻 Lokální spuštění na počítači (volitelné)

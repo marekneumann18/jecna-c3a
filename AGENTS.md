@@ -27,7 +27,7 @@ Always follow this sequence when making changes:
 - `canteen_service.py`: iCanteen HTML scraper, meal name cleaner, image matcher, and optional standalone HTTP server (default port `8082`). Writes output to both `canteen_menu.json` and `static/canteen_menu.json`.
 - `api/menu.js` & `vercel.json`: Node.js Vercel serverless function for `/api/menu` (mirrors `canteen_service.py` scraping/image-matching logic).
 - `canteen_worker.js`: Cloudflare Workers alternative for `/api/menu`.
-- `config.json`: Runtime configuration (`target_class`, `discord_webhook_url`, `check_interval_seconds`, `port`, `notify_on_in_work`, `selected_group`). `DISCORD_WEBHOOK_URL` environment variable overrides `discord_webhook_url`.
+- `config.json`: Runtime configuration (`target_class`, `discord_webhook_url`, `check_interval_seconds`, `port`, `notify_on_in_work`, `notify_on_final_update`, `selected_group`). `DISCORD_WEBHOOK_URL` environment variable overrides `discord_webhook_url`.
 - `.github/workflows/discord-notifier.yml`: Runs `python3 supl_service.py --cron` every 30 min Mon–Fri (05:00–19:00 UTC) using `secrets.DISCORD_WEBHOOK_URL`, then commits the updated `state/supl_state.json` back to `main` (`permissions: contents: write`).
 - `.github/workflows/canteen-updater.yml`: Runs `python3 canteen_service.py --fetch` Mon–Fri at 05:00 UTC and commits updated `canteen_menu.json` and `static/canteen_menu.json`.
 

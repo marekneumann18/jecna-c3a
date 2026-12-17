@@ -1,9 +1,12 @@
 {
-  "version": 1,
+  "version": 2,
   "days": {
-    "2026-12-17": [
-      "in_work",
-      "final"
-    ]
+    "2026-12-17": {
+      "sent": [
+        "in_work",
+        "final"
+      ],
+      "final_hash": "06765b55cd700756514dec33f3484323"
+    }
   }
 }

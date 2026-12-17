@@ -84,19 +84,28 @@ def save_config(cfg):
 
 
 def load_state():
-    """Načte, které fáze dnů už byly odeslány: {datum: {"in_work", "final"}}."""
+    """Načte, co už bylo odesláno.
+
+    Formát: {datum: {"sent": {"in_work", "final"}, "final_hash": str|None}}
+    Umí přečíst i starší formát (seznam fází) — viz verze 1.
+    """
     if not os.path.exists(STATE_FILE):
         return {}
     try:
         with open(STATE_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
-        days = data.get("days", data) if isinstance(data, dict) else {}
+        raw_days = data.get("days", data) if isinstance(data, dict) else {}
         state = {}
-        for date_key, phases in days.items():
-            if isinstance(phases, list):
-                state[date_key] = set(phases)
-            elif isinstance(phases, str):  # tolerance for a plain string
-                state[date_key] = {phases}
+        for date_key, value in raw_days.items():
+            if isinstance(value, list):
+                state[date_key] = {"sent": set(value), "final_hash": None}
+            elif isinstance(value, str):
+                state[date_key] = {"sent": {value}, "final_hash": None}
+            elif isinstance(value, dict):
+                state[date_key] = {
+                    "sent": set(value.get("sent") or []),
+                    "final_hash": value.get("final_hash"),
+                }
         return state
     except Exception as e:
         print(f"Chyba při čtení stavu {STATE_FILE}: {e}")
@@ -110,9 +119,19 @@ def save_state(state):
         if parent:
             os.makedirs(parent, exist_ok=True)
         cutoff = (datetime.now() - timedelta(days=STATE_KEEP_DAYS)).strftime("%Y-%m-%d")
-        days = {k: sorted(v) for k, v in sorted(state.items()) if k >= cutoff and v}
+        days = {}
+        for date_key, entry in sorted(state.items()):
+            if date_key < cutoff:
+                continue
+            sent = sorted(entry.get("sent") or [])
+            final_hash = entry.get("final_hash")
+            if not sent and not final_hash:
+                continue
+            days[date_key] = {"sent": sent}
+            if final_hash:
+                days[date_key]["final_hash"] = final_hash
         with open(STATE_FILE, "w", encoding="utf-8") as f:
-            json.dump({"version": 1, "days": days}, f, indent=2, ensure_ascii=False)
+            json.dump({"version": 2, "days": days}, f, indent=2, ensure_ascii=False)
             f.write("\n")
     except Exception as e:
         print(f"Chyba při ukládání stavu {STATE_FILE}: {e}")
@@ -376,7 +395,7 @@ def group_consecutive_changes(changes):
     return groups
 
 
-def create_discord_payload(day_info, target_class="C3a", is_test=False):
+def create_discord_payload(day_info, target_class="C3a", is_test=False, is_update=False):
     date_str = day_info["formatted_date"]
     in_work = day_info["in_work"]
     has_changes = day_info["has_changes"]
@@ -392,7 +411,8 @@ def create_discord_payload(day_info, target_class="C3a", is_test=False):
 
     test_prefix = "🧪 [TEST] " if is_test else ""
     work_prefix = "⚠️ " if (in_work and has_changes) else ""
-    title = f"{test_prefix}{work_prefix}Suplování {target_class} • {date_str}"
+    update_prefix = "🔄 " if is_update else ""
+    title = f"{test_prefix}{work_prefix}{update_prefix}Suplování {target_class} • {date_str}"
 
     lines = []
     for grp in group_consecutive_changes(changes):
@@ -431,6 +451,9 @@ def create_discord_payload(day_info, target_class="C3a", is_test=False):
         description = None
     else:
         description = "✅ Žádné suplování — učí se podle běžného rozvrhu."
+
+    if is_update and description:
+        description = f"*🔄 Finální rozvrh byl po zveřejnění změněn.*\n\n{description}"
 
     footer_text = "⚠️ Předběžný rozvrh (v přípravě) • SPŠE Ječná" if in_work else "SPŠE Ječná"
 
@@ -477,15 +500,18 @@ def send_discord_webhook(webhook_url, payload):
 
 
 def check_and_notify_changes(force_notify=False, dry_run=False):
-    """Zkontroluje suplování a pošle maximálně 2 zprávy na den a třídu.
+    """Zkontroluje suplování a pošle omezený počet zpráv na den a třídu.
 
     Fáze dne: "in_work" (předběžný rozvrh v přípravě) a "final" (hotový rozvrh).
-    Každá fáze se odešle jen jednou — stav přežívá mezi spuštěními ve STATE_FILE.
+    Každá fáze se odešle jen jednou; u finálního rozvrhu navíc jednou pro
+    každou další změnu obsahu (notify_on_final_update). Stav přežívá mezi
+    spuštěními ve STATE_FILE.
     """
     cfg = load_config()
     webhook_url = cfg.get("discord_webhook_url", "").strip()
     target_class = cfg.get("target_class", "C3a")
     notify_on_in_work = cfg.get("notify_on_in_work", True)
+    notify_on_final_update = cfg.get("notify_on_final_update", True)
 
     notified = load_state()
 
@@ -497,30 +523,52 @@ def check_and_notify_changes(force_notify=False, dry_run=False):
 
     for day in parsed["days"]:
         date_key = day["date"]
+        day_hash = day["day_hash"]
         in_work = day["in_work"]
         has_changes = day["has_changes"]
 
         phase = "in_work" if in_work else "final"
-        sent_phases = notified.setdefault(date_key, set())
+        entry = notified.setdefault(date_key, {"sent": set(), "final_hash": None})
+        sent_phases = entry["sent"]
+        final_sent = "final" in sent_phases
+        final_changed = bool(entry.get("final_hash")) and entry["final_hash"] != day_hash
 
         should_send = False
+        is_update = False
+
         if force_notify:
             should_send, reason = True, "test (--force)"
-        elif not has_changes:
-            reason = f"žádné změny pro {target_class}"
-        elif phase == "in_work" and not notify_on_in_work:
-            sent_phases.add("in_work")  # příprava vypnutá -> neposílat, jen si to poznamenat
-            reason = "příprava je vypnutá (notify_on_in_work=false)"
-        elif phase in sent_phases:
-            reason = f"{'předběžný rozvrh' if in_work else 'finální rozvrh'} už byl odeslán"
-        else:
-            should_send, reason = True, "předběžný rozvrh (v přípravě)" if in_work else "finální rozvrh"
+        elif in_work:
+            if not has_changes:
+                reason = f"žádné změny pro {target_class}"
+            elif not notify_on_in_work:
+                sent_phases.add("in_work")  # příprava vypnutá -> neposílat, jen si to poznamenat
+                reason = "příprava je vypnutá (notify_on_in_work=false)"
+            elif "in_work" in sent_phases:
+                reason = "předběžný rozvrh už byl odeslán"
+            else:
+                should_send, reason = True, "předběžný rozvrh (v přípravě)"
+        else:  # finální rozvrh
+            if not final_sent:
+                if not has_changes:
+                    reason = f"žádné změny pro {target_class}"
+                else:
+                    should_send, reason = True, "finální rozvrh"
+            elif final_changed and notify_on_final_update:
+                should_send, is_update = True, True
+                reason = "finální rozvrh se po zveřejnění změnil"
+            elif not has_changes:
+                reason = f"žádné změny pro {target_class}"
+            else:
+                reason = "finální rozvrh už byl odeslán"
 
         if not should_send:
             notifications_log.append(f"{date_key}: přeskočeno — {reason}")
             continue
 
-        payload = create_discord_payload(day, target_class=target_class, is_test=force_notify)
+        payload = create_discord_payload(
+            day, target_class=target_class, is_test=force_notify, is_update=is_update
+        )
 
         if dry_run:
             title = payload["embeds"][0].get("title", "")
@@ -536,6 +584,8 @@ def check_and_notify_changes(force_notify=False, dry_run=False):
             sent_count += 1
             if not force_notify:
                 sent_phases.add(phase)
+                if phase == "final":
+                    entry["final_hash"] = day_hash
             notifications_log.append(f"{date_key}: odesláno ({reason})")
         else:
             # při chybě se stav neukládá -> zkusí se to při další kontrole
