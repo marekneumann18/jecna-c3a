@@ -7,6 +7,11 @@ on:
     # (jednou „v přípravě“, jednou finální rozvrh) díky stavu v state/supl_state.json.
     - cron: '*/30 5-19 * * 1-5'
   workflow_dispatch: # Allows manual trigger from GitHub UI
+    inputs:
+      test:
+        description: 'Poslat testovací zprávy (🧪) místo běžné kontroly'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -28,8 +33,14 @@ jobs:
       - name: Run Suplování Check
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TEST_MODE: ${{ inputs.test }}
         run: |
-          python3 supl_service.py --cron
+          if [ "$TEST_MODE" = "true" ]; then
+            echo "Testovací režim: posílám 🧪 zprávy (stav se nemění)."
+            python3 supl_service.py --force
+          else
+            python3 supl_service.py --cron
+          fi
 
       - name: Persist notification state
         run: |

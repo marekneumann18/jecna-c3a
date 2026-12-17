@@ -607,7 +607,9 @@ if __name__ == "__main__":
     force = "--force" in args
     dry_run = "--dry-run" in args
 
+    cfg = load_config()
     print(f"Spouštím kontrolu suplování pro C3a... (stav: {STATE_FILE})")
+    print(f"Discord webhook: {'nastaven' if cfg.get('discord_webhook_url') else 'CHYBÍ (nastav DISCORD_WEBHOOK_URL)'}")
     res = check_and_notify_changes(force_notify=force, dry_run=dry_run)
     print(f"Výsledek: odesláno {res['sent_count']} notifikací.")
     for l in res["logs"]:
