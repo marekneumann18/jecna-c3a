@@ -614,3 +614,8 @@ if __name__ == "__main__":
     print(f"Výsledek: odesláno {res['sent_count']} notifikací.")
     for l in res["logs"]:
         print(f" - {l}")
+
+    # Testovací režim má ověřit webhook -> když nic neodešlo, spadni (v Actions to je červený křížek).
+    if force and not dry_run and res["sent_count"] == 0:
+        print("CHYBA: testovací režim neodeslal žádnou zprávu — zkontroluj DISCORD_WEBHOOK_URL.")
+        sys.exit(1)

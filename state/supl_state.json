@@ -3,8 +3,8 @@
   "days": {
     "2026-12-17": {
       "sent": [
-        "in_work",
-        "final"
+        "final",
+        "in_work"
       ],
       "final_hash": "06765b55cd700756514dec33f3484323"
     }
