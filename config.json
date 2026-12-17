@@ -4,5 +4,6 @@
   "check_interval_seconds": 300,
   "port": 8080,
   "notify_on_in_work": true,
+  "notify_on_final_update": true,
   "selected_group": "all"
 }
