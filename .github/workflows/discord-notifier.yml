@@ -17,6 +17,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # plná historie, ať jde stav rebasovat a pushnout zpět
 
       - name: Set up Python
         uses: actions/setup-python@v5
