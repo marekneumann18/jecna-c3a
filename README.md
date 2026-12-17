@@ -46,6 +46,8 @@ V repozitáři je připravený automatický workflow `.github/workflows/discord-
 4. Do pole **Secret** vlož svou URL adresu Discord webhooku.
 5. Klikni na **Add secret**.
 
+⚠️ Webhook URL patří **jen** do tohoto secreta. Repozitář je veřejný, takže URL v `config.json` (nebo kdekoliv jinde v gitu) znamená, že komukoli může posílat zprávy do tvého kanálu. V `config.json` proto zůstává `discord_webhook_url` prázdné.
+
 Hotovo! GitHub Actions bude od pondělí do pátku (každých 30 minut mezi 06:00 a 20:00) automaticky kontrolovat suplování pro C3a. Zprávy ale dostaneš **nejvýše dvě na jeden den**:
 
 1. první, když se objeví **předběžný rozvrh (v přípravě)** — žlutý embed s ⚠️,
@@ -61,9 +63,14 @@ Navíc: pokud škola **finální rozvrh po zveřejnění ještě změní**, dora
 
 Pokud chceš aplikaci provozovat lokálně:
 ```bash
+export DISCORD_WEBHOOK_URL="https://discord.com/api/webhooks/…"   # ať se necommituje do repa
 python3 server.py 8080
 ```
 Otevři: **[http://localhost:8080](http://localhost:8080)**
+
+Webhook URL můžeš zadat i v nastavení v aplikaci, ale pak ji nikdy necommituj — patří do `DISCORD_WEBHOOK_URL` (nebo do GitHub secreta), protože repozitář je veřejný.
+
+Pro kontrolu bez odesílání zpráv: `python3 supl_service.py --dry-run`, testy: `python3 -m unittest test_supl_service -v`.
 
 ---
 
