@@ -1,44 +1,12 @@
 [
   {
-    "date": "2026-12-18",
-    "formattedDate": "pátek 18.12.2026",
-    "meals": [
-      {
-        "id": "obid-1",
-        "name": "Hovězí s opraženým strouháním, Vepřová kýta na paprice, houskové knedlíky",
-        "imageUrl": "https://www.nejrecept.cz/upload/02283087_55ad86868a0055_full.jpg",
-        "price": "40.00 Kč",
-        "category": "Oběd 1",
-        "location": "Ječná",
-        "allergens": [
-          {
-            "code": "1",
-            "description": "Obiloviny - Obiloviny obsahující lepek"
-          },
-          {
-            "code": "3",
-            "description": "Vejce - Vejce a výrobky z nich"
-          },
-          {
-            "code": "7",
-            "description": "Mléko - Mléko a výrobky z něj"
-          },
-          {
-            "code": "9",
-            "description": "Celer - Celer a výrobky z něj"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "date": "2026-12-21",
     "formattedDate": "pondělí 21.12.2026",
     "meals": [
       {
         "id": "obid-1",
         "name": "Z kostí s kapáním, Treska na rajčatech, šťouchané brambory s cibulkou",
-        "imageUrl": "https://static.toprecepty.cz/fotky/images/11/10740-524-295-exact.jpg",
+        "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -74,7 +42,7 @@
       {
         "id": "obid-1",
         "name": "Pórková s vejcem, Vepřový karbanátek smažený, brambory vařené, okurka kyselá",
-        "imageUrl": "https://i.ytimg.com/vi/XoMsljDCG30/maxresdefault.jpg",
+        "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -110,7 +78,7 @@
       {
         "id": "obid-1",
         "name": "Česneková s vejcem a bramborem, Čočka na kyselo, vejce vařené, okurka kyselá",
-        "imageUrl": "https://ms1.ostium.cz/instance/web-recepty/jKPBPZvN/h389w574t.jpg",
+        "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -142,7 +110,7 @@
       {
         "id": "obid-1",
         "name": "Minestrone - italská zeleninová, Bulgureto s míchanou zeleninou",
-        "imageUrl": "https://static.toprecepty.cz/fotky/recepty/0755/bulgur-s-opecenou-zeleninou-a-zampiony-256562-1920-1080-original.jpg",
+        "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -164,7 +132,7 @@
       {
         "id": "obid-2",
         "name": "Minestrone - italská zeleninová, Záhorácký závitek, bramborové knedlíky",
-        "imageUrl": "https://www.receptyonline.cz/wp-content/uploads/2016/11/151740zahoracky-zavitek-marcela1.jpg",
+        "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
         "price": "40.00 Kč",
         "category": "Oběd 2",
         "location": "Ječná",
@@ -192,7 +160,7 @@
       {
         "id": "obid-1",
         "name": "S drožďovými nočky, Vepřové ražniči v pekáčku, brambory vařené",
-        "imageUrl": "https://cdn.vilgain.com/image/recipe-cover/cover-desktop-retina/raznici-na-plechu-s-brambory-3.jpeg?v=1691006289",
+        "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -222,7 +190,7 @@
       {
         "id": "obid-2",
         "name": "S drožďovými nočky, Těstovinový salát s tuňákem a zeleninou",
-        "imageUrl": "https://eu.tastescdn.net/thumbor/b9OyWSzBeg_ymMb-orJcdX_-JUM=/1050x1050/filters:quality(65):brightness(2):contrast(2):rgb(2,-2,0):sharpen(0.2,0.2,true)/cz/recipe/NpS0T2ppC8wVfy9s7CWV/100d0483381137c674cfb55fcc805f.jpeg",
+        "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
         "price": "40.00 Kč",
         "category": "Oběd 2",
         "location": "Ječná",
@@ -262,7 +230,7 @@
       {
         "id": "obid-1",
         "name": "Brokolicová, Kuřecí stehno pečené, hrášková rýže",
-        "imageUrl": "http://www.dietologie.cz/recepty/prilohy-jidelnicek/hraskova-ryze/hraskova-ryze.jpg",
+        "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -280,7 +248,7 @@
       {
         "id": "obid-2",
         "name": "Brokolicová, Zeleninové placičky, šťouchané brambory s cibulkou",
-        "imageUrl": "https://i.pinimg.com/originals/28/9d/f3/289df33dd0272dd94458dcc2dd680646.png",
+        "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
         "price": "40.00 Kč",
         "category": "Oběd 2",
         "location": "Ječná",
@@ -312,7 +280,7 @@
       {
         "id": "obid-1",
         "name": "Kmínová s vejcem, Uzené maso, hrachová kaše",
-        "imageUrl": "https://varimedobroty.cz/wp-content/uploads/2023/06/hrachova-kase-uzene.jpg",
+        "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -338,7 +306,7 @@
       {
         "id": "obid-2",
         "name": "Kmínová s vejcem, Vege tortilla, tzatziki",
-        "imageUrl": "https://img.freepik.com/premium-photo/vegetarian-falafel-with-vegetables-tzatziki-sauce-tortilla-bread_89816-23290.jpg",
+        "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
         "price": "40.00 Kč",
         "category": "Oběd 2",
         "location": "Ječná",
@@ -370,7 +338,7 @@
       {
         "id": "obid-1",
         "name": "Pohanková se zeleninou, Rybí file po mlynářsku, brambory vařené",
-        "imageUrl": "https://ms3.ostium.cz/instance/web-recepty/jzaySqfp/h397w674t.jpg",
+        "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -396,7 +364,7 @@
       {
         "id": "obid-2",
         "name": "Pohanková se zeleninou, Plovdivské maso, kolínka",
-        "imageUrl": "https://i.pinimg.com/originals/64/93/8d/64938d6626b3969ac4c0845aefc9a539.png",
+        "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
         "price": "40.00 Kč",
         "category": "Oběd 2",
         "location": "Ječná",
@@ -428,7 +396,7 @@
       {
         "id": "obid-1",
         "name": "Kulajda s vejcem a bramborem, Kuřecí rizoto z těstovinové rýže, sýr, okurka kyselá",
-        "imageUrl": "https://dam.production.vlm.nmheagle.sk/api/image/472x315/233/233a49ec-a46d-4437-9d71-636df7e1244c.webp",
+        "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -458,7 +426,7 @@
       {
         "id": "obid-2",
         "name": "Kulajda s vejcem a bramborem, Fazolový kotlík, chléb",
-        "imageUrl": "https://www.skolnirestaurantcb.cz/wp-content/uploads/2023/10/Fazolovy-kotlik-chleb-scaled.jpg",
+        "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
         "price": "40.00 Kč",
         "category": "Oběd 2",
         "location": "Ječná",
@@ -486,7 +454,7 @@
       {
         "id": "obid-1",
         "name": "Vločková, Segedínský guláš, houskové knedlíky",
-        "imageUrl": "https://static.toprecepty.cz/fotky/recepty/0510/segedinsky-gulas-s-domacim-knedlikem-229050-670-377-nw.jpg",
+        "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -512,7 +480,7 @@
       {
         "id": "obid-2",
         "name": "Vločková, Gratinovaná zelenina",
-        "imageUrl": "https://www.diastyl.cz/wp-content/uploads/2019/08/gratinovana-letni-zelenina-e1565344220538.jpg",
+        "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
         "price": "40.00 Kč",
         "category": "Oběd 2",
         "location": "Ječná",
@@ -544,7 +512,7 @@
       {
         "id": "obid-1",
         "name": "Dršťková, Vepřové dušené v mrkvi, brambory vařené",
-        "imageUrl": "https://bestrecepty.cz/wp-content/uploads/2021/08/veprove-s-mrkvi-scaled.jpg",
+        "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -562,7 +530,7 @@
       {
         "id": "obid-2",
         "name": "Dršťková, Salát z barevné čočky, zeleninou a sýrem, pečivo",
-        "imageUrl": "https://cdn.administrace.tv/2022/08/07/small_169/e29224939887cdb6ae3741ea87b4dc31.jpg",
+        "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
         "price": "40.00 Kč",
         "category": "Oběd 2",
         "location": "Ječná",
@@ -590,7 +558,7 @@
       {
         "id": "obid-1",
         "name": "Slepičí vývar se zeleninou, Pražská hovězí pečeně, rýže",
-        "imageUrl": "https://www.jidlo.cz/vi/cz/ryze-zapecena-s-kurecim-masem.jpg",
+        "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
         "price": "40.00 Kč",
         "category": "Oběd 1",
         "location": "Ječná",
@@ -612,7 +580,7 @@
       {
         "id": "obid-2",
         "name": "Slepičí vývar se zeleninou, Lívance se skořicí",
-        "imageUrl": "https://i.pinimg.com/736x/d8/14/9c/d8149c1b34e56c2c343b96fa4cbe8350.jpg",
+        "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
         "price": "40.00 Kč",
         "category": "Oběd 2",
         "location": "Ječná",
