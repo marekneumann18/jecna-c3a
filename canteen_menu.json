@@ -1,41 +1,5 @@
 [
   {
-    "date": "2026-12-21",
-    "formattedDate": "pondělí 21.12.2026",
-    "meals": [
-      {
-        "id": "obid-1",
-        "name": "Z kostí s kapáním, Treska na rajčatech, šťouchané brambory s cibulkou",
-        "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
-        "price": "40.00 Kč",
-        "category": "Oběd 1",
-        "location": "Ječná",
-        "allergens": [
-          {
-            "code": "1",
-            "description": "Obiloviny - Obiloviny obsahující lepek"
-          },
-          {
-            "code": "3",
-            "description": "Vejce - Vejce a výrobky z nich"
-          },
-          {
-            "code": "4",
-            "description": "Ryby - Ryby a výrobky z nich"
-          },
-          {
-            "code": "7",
-            "description": "Mléko - Mléko a výrobky z něj"
-          },
-          {
-            "code": "9",
-            "description": "Celer - Celer a výrobky z něj"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "date": "2026-12-22",
     "formattedDate": "úterý 22.12.2026",
     "meals": [
