@@ -10,8 +10,10 @@
     },
     "2026-12-22": {
       "sent": [
+        "final",
         "in_work"
-      ]
+      ],
+      "final_hash": "e2e299d5dc21a6fb3f67848e722fd877"
     }
   }
 }
